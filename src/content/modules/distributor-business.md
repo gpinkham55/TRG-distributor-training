@@ -5,7 +5,7 @@ week: 1
 minutes: 165
 signoff: false
 status: published
-summary: How a rubber, hose, and gasket distributor works, who buys from us and how they pay, the standards and materials we work with, how an order moves from request to invoice, and how a sale moves through P21.
+summary: What a rubber, hose, and gasket distributor does, who our customers are and what they buy, the standards and materials we work with, how an order moves from request to invoice, and how a sale moves through P21.
 ---
 
 A distributor is a business-to-business (B2B) intermediary that buys products directly from manufacturers in bulk, stores them in a warehouse, and resells them to commercial buyers, retailers, or contractors.
@@ -195,7 +195,7 @@ Stock, shop, and special-order lines all pass through the branch; a direct-ship 
 
 > 💡 KEY TAKEAWAY: Every step depends on the one before it being done right. A mistake in one step makes each step after more difficult and prone to subsequent errors. Do the job right every step of the way.
 
-## 1.5 How a Sale Moves Through P21
+## 1.4 How a Sale Moves Through P21
 
 Prophet 21 (P21) records every step of the order life cycle. This section is a map of the windows; Modules 2, 3, 6, 9, and 13 teach each one in full. Do every practice step in the P21Play System.
 
@@ -227,7 +227,7 @@ Prophet 21 (P21) records every step of the order life cycle. This section is a m
 3. After the customer takes possession, **confirm** the shipment in the **Shipping** module.
 4. The confirmed shipment creates the invoice. Confirm only what actually shipped.
 
-## 1.6 What If, Rookie Mistakes, and Safety
+## 1.5 What If, Rookie Mistakes, and Safety
 
 ### What if...
 
@@ -268,7 +268,7 @@ Three hazards from the products we sell. These repeat throughout the course.
 2. **Steam.** Steam service needs steam-rated hose, steam fittings, and the right clamps. A wrong substitute can burst and cause severe burns.
 3. **Chemicals.** The wrong hose or gasket in chemical service can fail and release the chemical. Always confirm compatibility.
 
-## 1.7 Words You'll Hear on Day One
+## 1.6 Words You'll Hear on Day One
 
 | Term | Meaning |
 |---|---|
@@ -294,11 +294,11 @@ Three hazards from the products we sell. These repeat throughout the course.
 | Layline | The printing along a hose: size, type, pressure, maker |
 | Flange | The flat ring at a pipe joint, bolted together with a gasket between |
 | STAMPED | Size, Temperature, Application, Media, Pressure, Ends, Delivery |
-| UOM | Each, square inch, square foot, foot. EA, SI, and SF are the most common units of measure |
+| UOM | Each, square inch, square foot, foot. EA, SI, and SF are the most common **U**nits **O**f **M**easure |
 | SDS | Safety Data Sheet: the maker's document on a chemical's hazards and handling |
 | RMA | Return merchandise authorization: approval to return a product |
 
-## 1.8 Practice, Knowledge Check, and Module Quiz
+## 1.7 Practice, Knowledge Check, and Module Quiz
 
 ### Practice in the P21Play System
 
@@ -310,11 +310,10 @@ Three hazards from the products we sell. These repeat throughout the course.
 
 1. A paper mill buys a replacement hose to fix a burst line on a press. Is that an MRO or an OEM purchase?
 2. List two things a distributor adds that a manufacturer usually doesn't.
-3. A customer's terms are "2% 15, Net 60." What does that mean?
-4. Which material fails in petroleum oil: EPDM or nitrile?
-5. Which ASME standard covers the flanges a standard 4 in Class 150 gasket fits?
-6. An order needs 22 ft of hose. The rack holds 18 ft, 25 ft, and 30 ft remnants. Which do you cut?
-7. How should you look for a leak on a pressurized hydraulic hose?
+3. Which material fails in petroleum oil: EPDM or nitrile?
+4. Which ASME standard covers the flanges a standard 4 in Class 150 gasket fits?
+5. An order needs 22 ft of hose. The rack holds 18 ft, 25 ft, and 30 ft remnants. Which do you cut?
+6. How should you look for a leak on a pressurized hydraulic hose?
 
 Work these on your own, then check your answers with your Manager.
 
