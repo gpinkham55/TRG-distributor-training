@@ -209,21 +209,7 @@ Enter a hose assembly as a **kit item** on the order (Module 9). Put the STAMPED
 
 > ⚠️ SAFETY & COMPLIANCE: Treat a customer's failed hose as chemical-soaked until you know what it carried. Ask before you handle it, and wear gloves.
 
-## 5.6 Case Study, What If, and Rookie Mistakes
-
-### Case study: the irrigation pump
-
-A practice customer, a farmer, says: "My irrigation pump hose collapsed. I need new hose on both sides of the pump today."
-
-1. **Which side.** The collapsed hose was on the suction side. It is a red layflat hose with no helix.
-2. **STAMPED, suction side.** Size: 3 in ID, 20 ft. Temperature: pond water, ambient summer heat. Application: pulled from a pond, lying in the sun. Media: water with sand. Pressure: suction, about 20 inHg. Ends: 3 in cam and groove, type C on the pump end and type E on the strainer end. Delivery: today.
-3. **STAMPED, discharge side.** Size: 3 in ID, 300 ft to the field. Pressure: 80 psi. Ends: 3 in cam and groove. The farmer wants it to roll up after the season.
-4. **The pick.** Suction side: rubber hardwall suction hose with a helix rated for the vacuum. Discharge side: layflat rated for 80 psi plus surges.
-5. **Couplings.** Aluminum cam and groove with nitrile gaskets for water. Crimped ferrules on the suction hose; banding on the layflat, per the maker's chart.
-6. **P21.** F2 shows 40 FT of 3 in suction hose net available and four 100 FT rolls of 3 in layflat. The rep enters both assemblies as kit items with the spec in each line's extended description.
-7. **Ready time.** The shop builds the suction assembly in an hour. The rep tells the farmer the layflat lengths are ready in four hours.
-
-The pump starved for water: layflat was on the suction side. The right hose on each side keeps the pump fed and the water moving.
+## 5.6 What If and Rookie Mistakes
 
 ### What if...
 

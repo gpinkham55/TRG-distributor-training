@@ -210,7 +210,7 @@ Sheet rubber sold off the roll and O-ring cord sold by the foot follow the cut-t
 
 > 📌 INDUSTRY INSIGHT: Check both units on a sheet item before you quote. Buying by the sheet and selling by the square inch is common.
 
-## 12.8 Field Applications, Case Study, What If, and Rookie Mistakes
+## 12.8 Field Applications, What If, and Rookie Mistakes
 
 ### Field applications
 
@@ -224,19 +224,6 @@ Sheet rubber sold off the roll and O-ring cord sold by the foot follow the cut-t
 [IMAGE EXAMPLE: A full-face PTFE gasket installed on an FRP flange in a chemical plant, bolts in a star pattern]
 
 [IMAGE EXAMPLE: An irrigation pump discharge flange on a farm, with an EPDM gasket visible between the flanges]
-
-### Case study: the manway gasket
-
-The planner emails a sketch of a tank manway cover: an 18 in × 24 in oval, 2 in wide, with 16 bolt holes. "Need 6, for the white water tank. We buy these every outage."
-
-1. **Intake.** The rep asks for a DXF; the mill has none. The planner traces the old gasket on paper with the bolt holes marked and emails a photo with a tape measure beside it.
-2. **Material.** White water is mill process water at about 120°F. 1/8 in EPDM fits the service.
-3. **Programming.** Drawing the shape from a tracing takes 45 min. The rep saves the DXF for the next outage.
-4. **Yield.** The footprint is 18.125 × 24.125 = 437.27 in². Six parts with 5% scrap use 437.27 × 6 × 1.05 = 2,755 in²; the leftover goes back to stock.
-5. **Price.** The rep works the house formula with the branch's figures and quotes a price each.
-6. **P21.** The Manager sets up a kit item for the gasket with the DXF file reference in the description. The next outage reorder is one line.
-
-The first order paid for the setup. Reorders skip the programming time.
 
 ### What if...
 

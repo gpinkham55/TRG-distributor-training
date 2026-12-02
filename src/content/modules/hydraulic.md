@@ -399,21 +399,7 @@ The shop builds the assembly (Module 9). You need to know enough to give the sho
 
 > 💡 KEY TAKEAWAY: When an equipment customer calls with a burst hose, get the machine make and model, the layline, and both fitting ends. The shop can build it with this info.
 
-## 7.8 Case Study, What If, and Rookie Mistakes
-
-### Case study: the boom hose
-
-A contractor brings a burst hose to the counter: "Excavator boom hose. The crew is standing around. How fast can you make one?"
-
-1. **Safety first.** The rep asks what it carried: hydraulic oil. The rep puts on gloves, then handles the hose.
-2. **Layline.** EN 856 4SH, -16, 5,500 psi working pressure.
-3. **Ends.** One end is a flange head; the seal is an O-ring on the face, four bolts. The flange head diameter, measured with calipers, matches Code 62. The other end is a female swivel with a flat face and O-ring groove on the mating male: ORFS, 1-7/16-12 thread, -16.
-4. **Length and orientation.** 64 in overall. The flange head and the 90° ORFS elbow sit at 90° from each other.
-5. **Failure.** The cover is worn through to the wire where the hose rubbed the boom. The rep asks for a sleeve on the new hose.
-6. **P21.** F8 shows no earlier order for this assembly. F2 shows the 4SH hose, the Code 62 flange head, and the -16 ORFS elbow in one maker's system, all in stock.
-7. **Order.** The rep enters the kit item with the layline, ends, length, orientation, and sleeve in the extended description, and checks the shop: ready in 45 minutes.
-
-The abrasion caused the failure. The sleeve keeps the new hose from failing the same way.
+## 7.8 What If and Rookie Mistakes
 
 ### What if...
 

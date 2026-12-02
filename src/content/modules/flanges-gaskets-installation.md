@@ -236,20 +236,7 @@ When a customer calls about a leak, ask what changed and work through the likely
 - Measure an old gasket's ID, OD, and bolt holes. Old steam gaskets may contain asbestos: handle them as little as possible and ask your Manager.
 - When the customer has only a pipe size, ask the class and face before you quote.
 
-## 11.7 Case Study, What If, and Rookie Mistakes
-
-### Case study: the leak after heat-up
-
-A practice caller, a planner at Southeastern Paper Mill, calls: "We put new gaskets on the 6 inch steam header last week. Two flanges started leaking once the line came up to temperature. I need better gaskets."
-
-1. **The flanges.** 6 in Class 300 raised face, carbon steel. Steam at 200 psi, about 388°F.
-2. **What went in.** 1/8 in compressed fiber ring gaskets. The planner doesn't know the torque; the crew used impact wrenches, working around the flange in order.
-3. **P×T check.** 200 psi at 388°F plots in zone 2 for 1/8 in fiber: it needs an engineering check. In 1/16 in flexible graphite with a tanged insert, it plots in zone 1.
-4. **The cause.** A thick gasket, uneven bolt load from tightening in order, and no passes. The gasket crept once it heated.
-5. **The offer.** 1/16 in graphite ring gaskets with a tanged insert for 6 in Class 300, plus the maker's torque chart and the star pattern with passes.
-6. **P21.** The rep finds the gasket item, checks net available, and writes "200 psi steam, 388°F, Class 300 RF" in the extended description.
-
-A better gasket helped. Installing it with the star pattern and passes fixed the leak.
+## 11.7 What If and Rookie Mistakes
 
 ### What if...
 

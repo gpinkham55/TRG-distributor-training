@@ -142,14 +142,13 @@ The module page frame ("Finish this module", quiz buttons). Nothing flagged.
 
 | Line | Original | Pattern | Proposed rewrite | Note |
 |---|---|---|---|---|
-| 11 | This module teaches you to move around P21 and look things up fast. | Copy that talks about itself | (no change) | Recommend keep. See decision 1. |
 | 50 | Your most-used windows, one click away | Figurative language, idiom, or shorthand | Your most-used windows, opened with one click |  |
 | 57 | Your user ID is your signature in P21. | Figurative language, idiom, or shorthand | P21 puts your user ID on every change. |  |
 | 182 | Customer Master Inquiry main screen with the customer ID and contacts highlighted, and the Physical Address, Credit Status, Ship To / Salesrep, Customer Notes, Customer Sales History, Open Orders, and Open Quotes tabs highlighted | Alt text describes the planned picture | Customer Master Inquiry main screen with the customer ID highlighted, and the tab overflow menu open with the Customer Notes, Customer Sales History, and Ship To / Salesrep tabs highlighted | Proposed text is the description already in public/img/modules/README.md. |
 | 228 | Item Master Inquiry main screen with the item ID, description, location, net quantity available, and unit of measure highlighted, and the Inventory, Open PO, Open Order, and Substitute tabs highlighted | Alt text describes the planned picture | Item Master Inquiry main screen with the item ID, description, location, and unit of measure highlighted, and the Inventory, Open PO, Open Order, and Substitute tabs highlighted. The branch name is covered | Proposed text is the description already in public/img/modules/README.md. |
 | 325 | Order Inquiry main screen with the order number, customer, PO number, status, and line items highlighted, and the Shipments and Invoices tabs highlighted | Alt text describes the planned picture | Order Drill Down By Order (the order inquiry window) with the order number, customer, PO number, status, and line items highlighted, and the Shipments tab highlighted. Invoices show as a column on the Shipments tab | Proposed text is the description already in public/img/modules/README.md. |
-| 368 | Prices change; last year's price is history | Figurative language, idiom, or shorthand | Prices change; last year's price may be out of date |  |
-| 376 | Real orders, real shipments, real invoices | List of three for rhythm | Orders that ship and bill a real customer |  |
+| 352 | Prices change; last year's price is history | Figurative language, idiom, or shorthand | Prices change; last year's price may be out of date |  |
+| 360 | Real orders, real shipments, real invoices | List of three for rhythm | Orders that ship and bill a real customer |  |
 
 ### Module 3: Customer Records in P21
 
@@ -180,7 +179,6 @@ The module page frame ("Finish this module", quiz buttons). Nothing flagged.
 | 11 | This module covers the main hose families, the couplings that go on them, and how couplings are ... | Copy that talks about itself | (no change) | Recommend keep. See decision 1. |
 | 57 | step up to rubber | Figurative language, idiom, or shorthand | use rubber |  |
 | 185 | The same 2 in cam and groove fitting shows up on a farm, a job site, and a chemical plant. What changes is the fitting material, the gasket, and the hose behind it. | List of three for rhythm | A farm, a job site, and a chemical plant all use the same 2 in cam and groove fitting. The fitting material, the gasket, and the hose differ. | Same "The same X shows up... What changes is..." frame as Module 1 line 140. |
-| 226 | The pump starved for water: layflat was on the suction side. The right hose on each side keeps the pump fed and the water moving. | Closing line restates | The pump got no water. The layflat on the suction side collapsed. Hardwall suction hose fixes it. |  |
 
 ### Module 6: Order Entry and Quoting
 
@@ -197,7 +195,7 @@ The module page frame ("Finish this module", quiz buttons). Nothing flagged.
 | 155 | A big jump or drop gets a second look before you quote it. | Figurative language, idiom, or shorthand | Check a big jump or drop before you quote it. |  |
 | 214 | Order Entry main screen for a quote with the quote flag, expiration date, and lead time highlighted, and the tabs or buttons that hold the line items and convert-to-order option highlighted | Alt text describes the planned picture | Order Entry main screen for a quote with the quote flag and expiration date highlighted, the Items tab highlighted, and the right-click menu open with Convert to Order highlighted | Proposed text is the description already in public/img/modules/README.md. |
 | 244 | You'll often be wrong and lose the customer's trust by guessing and calling it a fact. | Redundant or wordy | A guess given as fact is often wrong, and it loses the customer's trust. |  |
-| 283 | Vendor costs move | Figurative language, idiom, or shorthand | Vendor costs change |  |
+| 269 | Vendor costs move | Figurative language, idiom, or shorthand | Vendor costs change |  |
 
 ### Module 7: Hydraulic Hose, Fittings, and Threads
 
@@ -260,8 +258,8 @@ The module page frame ("Finish this module", quiz buttons). Nothing flagged.
 | 79 | offset like eggs in a carton | Figurative language, idiom, or shorthand | (no change) | Recommend keep. The comparison is specific and shows the layout. |
 | 147 | Waterjet wins small and urgent jobs with no tooling. A die wins large repeat runs. | Figurative language, idiom, or shorthand | Waterjet suits small, urgent jobs with no tooling. A die suits large repeat runs. |  |
 | 182 | A cheap quote on the wrong material costs the customer more and costs you a customer. | Antithesis or parallel pair | A low price on the wrong material fails in service and loses the customer. |  |
-| 247 | A die wins large repeat runs | Figurative language, idiom, or shorthand | A die suits large repeat runs |  |
-| 250 | Rates and margins stay inside the branch | Flagged word (stays, lands, every time) | Rates and margins are for branch staff only |  |
+| 234 | A die wins large repeat runs | Figurative language, idiom, or shorthand | A die suits large repeat runs |  |
+| 237 | Rates and margins stay inside the branch | Flagged word (stays, lands, every time) | Rates and margins are for branch staff only |  |
 
 ### Module 13: Purchasing and Receiving
 
@@ -291,7 +289,7 @@ The module page frame ("Finish this module", quiz buttons). Nothing flagged.
 | 122 | Lower the min and max so cash stays free | Flagged word (stays, lands, every time) | Lower the min and max to buy less of it |  |
 | 133 | Slow movers stay below the old max | Flagged word (stays, lands, every time) | Buy slow movers below the old max |  |
 | 135 | items that stopped moving | Figurative language, idiom, or shorthand | items that stopped selling |  |
-| 166 | Counts copied from P21, and the shelf stays wrong | Flagged word (stays, lands, every time) | Counts copied from P21, and the error is never found |  |
+| 155 | Counts copied from P21, and the shelf stays wrong | Flagged word (stays, lands, every time) | Counts copied from P21, and the error is never found |  |
 
 ### Module 15: RMAs and Returns
 

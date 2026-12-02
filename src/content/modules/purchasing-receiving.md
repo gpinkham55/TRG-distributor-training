@@ -151,20 +151,7 @@ A wrong receipt creates a discrepancy that holds up payment. Do the receipt righ
 
 > 📌 INDUSTRY INSIGHT: Reels of hose and pallets of sheet are heavy. Use the forklift or reel stand you are trained on, and never lift a reel by hand. Follow your branch's lifting and equipment rules.
 
-## 13.6 Case Study, What If, and Rookie Mistakes
-
-### Case study: the special order that sat
-
-A planner calls: "You told me our PTFE expansion joint would be here last week. Where is it?"
-
-1. **Order Inquiry.** The rep finds the order. The expansion joint line is disposition S and still open.
-2. **The PO.** The rep opens the linked PO. The vendor's promise date was eight days ago. The PO line shows nothing received.
-3. **Receiving.** The rep asks receiving to check. A crate with the PO number on the packing list arrived five days ago and is on the dock, unreceived.
-4. **Receive.** Receiving counts it, inspects it, and receives it against the PO. P21 allocates it to the mill's order.
-5. **Ship.** The rep prints the pick ticket from the Front Counter tab and schedules the branch truck for the next run.
-6. **Call back.** The rep tells the planner the delivery date and adds a dated note to the order.
-
-**This should never happen.** The joint was in the building for five days. Receiving it the day it arrived would have shipped it on time.
+## 13.6 What If and Rookie Mistakes
 
 ### What if...
 

@@ -254,21 +254,7 @@ A quote is your written price, quantity, lead time, and expiration date. Every l
 
 Keep the original order. Cancel-and-reenter breaks the link to the PO and the history.
 
-## 6.7 Case Study, What If, and Rookie Mistakes
-
-### Case study: the outage quote
-
-A practice caller, the buyer at Southeastern Paper Mill, emails an RFQ for the spring outage: 40 lines of gaskets, hose, and fittings, with pricing held 60 days.
-
-1. **Order Entry as a quote.** The rep enters the account, the No. 2 machine ship-to, the buyer as contact, and the RFQ number. Expiration: 60 days.
-2. **Lines.** 32 lines are stocked items. 8 are unstocked. The rep gets current vendor cost and lead time on the 8 before pricing them.
-3. **Price check.** Sales Pricing Inquiry gives the customer's price on each stocked item. Two lines come in far above last year's history. The rep finds a price library change and asks the Manager before quoting.
-4. **Hose assemblies.** Six steam assemblies are on the RFQ with only a length. The rep calls the planner, gets all seven STAMPED answers, and quotes them as kit items with the spec in the extended description.
-5. **Lead times.** Each line carries "Stock" or a real lead time. The rep adds a note: "Unstocked lead times start at receipt of order."
-6. **Follow-up.** The rep sends the quote and sets a call for two business days later.
-7. **Convert.** The buyer accepts 36 lines. The rep converts the quote, enters the PO, and closes the other 4 lines as lost on lead time.
-
-Check every price, get the full spec on every assembly, and confirm every quantity before you send a quote.
+## 6.7 What If and Rookie Mistakes
 
 ### What if...
 

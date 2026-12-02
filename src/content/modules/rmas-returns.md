@@ -151,21 +151,7 @@ When a product fails in service and the cause appears to be a defective product,
 
 > ⚠️ SAFETY & COMPLIANCE: Never promise a customer a warranty credit before the vendor decides. Say you will send it in and call them with the result.
 
-## 15.6 Case Study, What If, and Rookie Mistakes
-
-### Case study: a failed steam hose
-
-A maintenance planner calls. A steam hose assembly the branch built six weeks ago burst at the fitting. The line is down and they need a replacement today.
-
-1. The rep asks what the line carried, the pressure and temperature, and how it failed. The planner says saturated steam at 150 psi, and the hose split right behind the fitting.
-2. The rep checks the hose rating against the service. It is rated for the service.
-3. The rep enters an **RMA**, tags the previously sold item and invoice, sets the reason "failed in service" and the action "inspect first," and notes the service details.
-4. The rep enters a **new order** for an advance replacement, notes the RMA number on it, and the shop builds it.
-5. The planner sends the failed assembly back, uncut, tagged with the RMA number.
-6. The Manager inspects the crimp: it measures in spec. The buyer sends the hose to the vendor on a warranty claim.
-7. The vendor finds a hose defect and credits the branch. The Manager issues the customer's credit, and the rep calls the planner with the result.
-
-If the crimp had measured out of spec, the branch would cover the replacement and the shop would review its crimp check procedure.
+## 15.6 What If and Rookie Mistakes
 
 ### What if...
 

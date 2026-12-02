@@ -198,20 +198,7 @@ Trucks, trailers, and buses stop with air brakes. Brake hose, tubing, and fittin
 4. Check **net available** on every fitting. Machine plumbing jobs often need a dozen of one fitting.
 5. For DOT parts, confirm the item description shows DOT before you sell it for a brake line.
 
-## 8.6 Case Study, What If, and Rookie Mistakes
-
-### Case study: the leaking control line
-
-A maintenance tech brings in a cut piece of blue tubing and a push-to-connect elbow: "This line on the wrapper keeps blowing out. I need 50 feet of tubing and a dozen of these elbows."
-
-1. **Measure.** The rep measures the tube OD with calipers: 6.0 mm. The wrapper was built in Europe.
-2. **The cause.** The elbow is a 1/4 in fitting. The plant had been running 6 mm tubing in 1/4 in fittings. The grip ring never seated; the line blew out under pressure.
-3. **The thread.** The elbow's port thread measures as 1/8 BSPP with a sealing ring.
-4. **P21.** F2 shows 6 mm blue polyurethane tubing in FT and 6 mm by 1/8 BSPP push-to-connect elbows, 30 EA net available.
-5. **Units.** The tubing sells in FT. The rep confirms the UOM and enters 50 FT.
-6. **Order.** The rep enters the tubing and 12 EA of elbows, and adds a note to the account: "Wrapper on No. 2 line uses 6 mm metric tubing and 6 mm fittings."
-
-The tech asked for "a dozen of these elbows." The elbow was the wrong size for the tube. Measuring the tube found the error and the account note keeps it from happening again.
+## 8.6 What If and Rookie Mistakes
 
 ### What if...
 

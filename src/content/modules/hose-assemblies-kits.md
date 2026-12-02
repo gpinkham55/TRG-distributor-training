@@ -177,21 +177,7 @@ Bulk hose sold without fittings is sold by the foot (FT) from a reel.
 
 > 💡 KEY TAKEAWAY: P21 counts feet. Before you promise a long continuous length, have someone look at the reels and the remnant rack.
 
-## 9.7 Case Study, What If, and Rookie Mistakes
-
-### Case study: the tagged reorder
-
-A planner emails a photo of a hose tag: "Need four more of these for the press section. Test certs required."
-
-1. **The tag.** It shows the branch, the kit item number, 1 in steam hose, 250 psi working pressure, and a test date.
-2. **P21.** F8, Customer Sales History, filtered on the kit item: the last order was six assemblies with the same spec. The rep opens the order and reads the extended description: 72 in overall, crimped steam fittings from the hose maker's chart, test and tag.
-3. **Stock.** F2 shows 30 FT of 1 in steam hose net available; four assemblies need about 22 FT. All fittings and ferrules are on hand.
-4. **Order.** The rep enters the kit item, quantity 4, with "Hydrostatic test. Test certificates required." in the extended description, and checks the shop: ready in two days.
-5. **Shop.** The shop builds all four. The crimp check passes on all four.
-6. **Test.** All four pass the hydrostatic test. The shop tags each one and prints four certificates.
-7. **Ship.** The rep confirms the shipment and emails the certificates to the planner.
-
-The tag made the reorder one email.
+## 9.7 What If and Rookie Mistakes
 
 ### What if...
 

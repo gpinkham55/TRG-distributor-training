@@ -198,21 +198,7 @@ Check the item's unit of measure in Item Maintenance before you enter a quantity
 
 > ⚠️ SAFETY & COMPLIANCE: Special-order expansion joints and seals usually can't be returned (Module 15). Read the full spec back to the customer and get it confirmed before the PO goes to the vendor.
 
-## 16.5 Case Study, What If, and Rookie Mistakes
-
-### Case study: an expansion joint for the outage list
-
-A practice caller, a maintenance planner at Southeastern Paper Mill, emails an outage list. One line reads "6 in expansion joint, tag P-204 discharge."
-
-1. The rep checks the customer part numbers and past orders for tag P-204. Nothing is on file.
-2. The rep calls the planner and asks for the specs: 6 in pipe, 6 in face-to-face, Class 150 drilling, white water (paper machine process water) at 140°F and 60 psi, single arch, EPDM tube, movements per the maker's standard single arch, no control rods today.
-3. The planner mentions the old joint is stretched and the bolts keep loosening. The rep asks how the pipe is anchored and suggests the planner have their engineer check whether control rods are needed.
-4. The engineer calls back: add control rods.
-5. The rep enters a quote with the item and the full spec in the extended description, including "tag P-204" and "with control rods."
-6. The planner sends a PO. The rep converts the quote and sets the line to special order. The buyer enters the PO to the vendor.
-7. The rep sets up a customer part number for tag P-204 with the spec in the item notes.
-
-The next outage, the planner orders "P-204" and the order repeats.
+## 16.5 What If and Rookie Mistakes
 
 ### What if...
 

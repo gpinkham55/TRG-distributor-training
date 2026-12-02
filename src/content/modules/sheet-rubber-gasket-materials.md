@@ -238,20 +238,7 @@ Only sheet the maker's label or data sheet states is FDA-compliant goes in food 
 
 > 💡 KEY TAKEAWAY: Read the label every time: material, thickness, durometer. The roll color only narrows it down.
 
-## 10.7 Case Study, What If, and Rookie Mistakes
-
-### Case study: the bleach plant gasket
-
-A practice caller, a planner at Southeastern Paper Mill, calls: "We keep losing the gaskets on the caustic line in the bleach plant. Same red rubber every time. Can you send something better?"
-
-1. **Gather the gasket spec: flange, media, temperature, pressure.** 4 in Class 150 raised face flanges, carbon steel, in good shape. Media: 50% caustic soda. Temperature: 160°F. Pressure: 90 psi.
-2. **The failure.** Red SBR swells and softens in strong caustic at that temperature. That explains the repeat leaks.
-3. **Chemical chart.** The maker rates barium sulfate-filled PTFE excellent with 50% caustic at 160°F, and silica-filled PTFE poor. EPDM rates good at lower temperatures and fair at 160°F.
-4. **P×T chart.** 90 psi at 160°F plots in zone 1 for 1/16 in barium sulfate-filled PTFE.
-5. **P21.** F2 shows 1/16 in barium sulfate-filled PTFE sheet in SI. The rep quotes cut ring gaskets for the 4 in Class 150 flange (Module 12) and writes "50% caustic, 160°F, replaces red SBR" in the extended description.
-6. **Follow-up.** The rep tells the planner to replace every gasket on that line at the next shutdown.
-
-The flange was fine. The material was wrong for the media from the start.
+## 10.7 What If and Rookie Mistakes
 
 ### What if...
 

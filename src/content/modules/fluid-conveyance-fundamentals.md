@@ -316,21 +316,7 @@ A hose spec in your head is lost when you hang up. Write the STAMPED answers whe
 
 > 💡 KEY TAKEAWAY: Write the STAMPED answers on the order. The shop builds from what is written, and the next rep quotes from what is written.
 
-## 4.7 Case Study, What If, and Rookie Mistakes
-
-### Case study: the caustic unloading hose
-
-A planner at Southeastern Paper Mill brings a failed hose to the counter: "Make me one just like this for the caustic unloading station. Today if you can."
-
-1. **Media first.** The rep asks what it carried: 50% caustic soda. The rep puts on gloves, then handles the hose.
-2. **Layline.** 2 in ID chemical transfer hose, EPDM tube, 150 psi working pressure, with a date code from six years ago.
-3. **Failure.** The hose body is sound. The aluminum cam and groove fittings on both ends are pitted and one is cracked.
-4. **STAMPED.** Size: 2 in ID, 20 ft overall. Temperature: caustic arrives at 140°F. Application: truck unloading, dragged across a concrete pad. Media: 50% caustic soda. Pressure: 100 psi pump discharge. Ends: 2 in cam and groove, female coupler on the truck end, male adapter on the plant end. Delivery: today.
-5. **Compatibility.** The maker's chart rates the EPDM tube good for 50% caustic soda at 140°F and rates aluminum not recommended. The rep picks stainless steel cam and groove fittings.
-6. **P21.** F8 shows the old assembly in Customer Sales History with aluminum fittings. F2 shows bulk hose and stainless fittings on hand. The rep writes the media, temperature, and "stainless ends only" in the order line's extended description.
-7. **Shop.** The shop builds, tests, and tags the assembly by end of day.
-
-The hose did its job. The fittings were wrong for the media from the first order. Repeating that order would have failed the same way.
+## 4.7 What If and Rookie Mistakes
 
 ### What if...
 

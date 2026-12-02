@@ -134,18 +134,7 @@ P21 compares each item's net available, customer backorders, and unreceived PO q
 
 > 💡 KEY TAKEAWAY: Min and max follow what sells. Review them when sales change, and lower them on items that stopped moving.
 
-## 14.5 Case Study, What If, and Rookie Mistakes
-
-### Case study: the missing feet
-
-A cycle count lists 1 in steam hose. P21 shows 375 FT on hand.
-
-1. **Count.** The counter finds one reel tagged 250 FT, now measured at 140 FT, and two remnants of 22 FT and 9 FT. Total: 171 FT.
-2. **Variance.** 375 − 171 = 204 FT short.
-3. **Recount.** A second person measures the reel and remnants: 171 FT. Overstock and staging hold no more.
-4. **Look for the cause.** Customer Sales History shows four steam assemblies shipped last month as loose lines: hose, fittings, and clamps entered separately, with the hose line entered as quantity 4 (4 FT) when each assembly used 52 FT. The shop used 4 × 52 FT = 208 FT of hose. P21 took out 4 FT. 208 − 4 = 204 FT.
-5. **Adjust.** The supervisor approves the 204 FT adjustment with the cause written on it.
-6. **Fix the step.** The Manager sets up the steam assembly as a kit item, so the next order takes the right feet out of stock.
+## 14.5 What If and Rookie Mistakes
 
 ### What if...
 

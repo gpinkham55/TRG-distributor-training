@@ -229,21 +229,7 @@ Write instructions a driver and the warehouse can act on:
 
 > 💡 KEY TAKEAWAY: A ship-to is right when a driver who has never been there can deliver to it, and accounting can bill it, without calling anyone.
 
-## 3.5 Case Study, What If, and Rookie Mistakes
-
-### Case study: the new warehouse
-
-A practice caller, Dana Ruiz, calls from Southeastern Paper Mill: "I'm the new buyer. We opened a parts warehouse at 410 Industrial Park Road, Building C. Ship our gasket orders there. Dock 4, and call the dock before you come. Send quotes to me. Pat Owens retired."
-
-1. **F8.** The rep finds the account and reads the Ship To / Salesrep tab. No ship-to at 410 Industrial Park Rd.
-2. **Contact Maintenance.** The rep searches "Ruiz," then Dana's email. No match. The rep adds Dana: title Buyer, direct phone, email read back one letter at a time, role Purchasing, receives quotes and acknowledgments. Linked to the account.
-3. **Retire Pat.** The rep marks Pat Owens inactive, moves Pat's quote setting to Dana, and adds a dated note: "Retired per Dana Ruiz."
-4. **Ship To Maintenance.** The rep adds the ship-to: "Southeastern Paper Mill, Parts Warehouse." Address 1: 410 Industrial Park Rd. Address 2: Bldg C, Dock 4. Delivery instructions: "Call dock before delivery" with the dock phone. The rep enters the site's phone number, sets the salesperson and territory to match the account, and sets the default location to the branch that ships to this address.
-5. **Carrier and freight.** The warehouse is on the branch truck route. The rep sets the branch truck and the account's freight terms.
-6. **Tax.** The rep sets the tax jurisdiction for the delivery address. The rep asks whether the warehouse buys under the same exemption as the mill. Dana isn't sure. The rep leaves the ship-to taxable and asks Dana to email the certificate for accounting.
-7. The rep saves, reopens all three records, and confirms they show on the account.
-
-One call changed three records. Every later order to the warehouse pulls its dock, buyer, and tax settings from them. Reopen each record after you save and read every field.
+## 3.5 What If and Rookie Mistakes
 
 ### What if...
 
