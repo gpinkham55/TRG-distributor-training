@@ -8,7 +8,7 @@ status: published
 summary: Move around Prophet 21 with the menus and shortcuts, then look up a customer, an item with its stock by location, a customer's price, and a customer's past orders.
 ---
 
-Prophet 21 (P21) holds every customer, item, order, quote, and purchase order the branch has. This module teaches you to move around P21 and look things up fast. You will use three lookups on almost every request: the customer, the item and its stock, and what the customer bought before. This module reads records; Module 3 teaches you to change them.
+Prophet 21 (P21) is the system used to record, collect and store all of the transactions we process with customers, vendors and suppliers. You'll use P21 to look up customers and contacts, inventory items and their availability, suppliers and purchase history, etc. In this module you'll learn how to access P21 and move throughout the different screens you'll most often use to gather information.
 
 ### Learning objectives
 
@@ -17,24 +17,24 @@ After this module you will be able to:
 1. Sign in to the correct system and confirm which system you are in before you save anything.
 2. Open windows from the menu, your favorites, and the keyboard shortcuts, and keep several windows open at once.
 3. Search for any record with the fewest characters that find it.
-4. Use inquiry windows to look, and recognize the maintenance and entry windows that change records.
+4. Use inquiry windows for read only data, and recognize the maintenance and entry windows that change records.
 5. Read a customer account in Customer Master Inquiry: address, credit status and terms, ship-tos, salesperson, contacts, and notes.
 6. Read an item in Item Master Inquiry: description, unit of measure, stock by location, open POs, open orders, and substitutes.
 7. Convert between the common units of measure: EA, FT, SI, and SF.
-8. Find a past sale in Customer Sales History and open the order behind it.
-9. Answer the most common phone and counter questions with P21 lookups alone.
+8. Find a past sale in Customer Sales History and drill into the order details.
+9. Answer the most common phone and counter questions with P21 lookups.
 
 ## 2.1 Signing In and Reading the P21 Screen
 
-TRG runs two copies of P21. **Live P21** is the real system: orders saved there print, ship, and bill. The **P21Play System** is a copy of live data for training. Do every practice task in this course in the P21Play System until your Manager moves you to live P21. The P21Play System can email a real purchase order to a vendor. Never email or send a document from the P21Play System.
+TRG runs two copies of P21. **Live P21** is the real system: orders saved there are live and print, ship, and bill. The **P21Play System** is a copy of live data for training. Do every practice task in this course in the P21Play System until your Manager moves you to live P21. The P21Play System can email a real purchase order to a vendor. Never email or send a document from the P21Play System.
 
-Stock and order status in the P21Play System lag behind live P21. When an exercise and the P21Play System disagree, trust the P21Play System and write down what you found.
+The transactions and data in the P21Play System lag behind live P21. The P21Play System is a snapshot of an earlier live system.
 
 ### Signing in
 
 1. Open P21 from the shortcut your branch set up. Pick the P21Play System for practice.
 2. Sign in with **your own user ID and password**. Every order, quote, and change carries the ID of the person who made it.
-3. Read the **title bar** for the system before you start. Do this every time you sign in.
+3. Read the **title bar** for the system to ensure you are in the P21Play System before you start. Do this every time you sign in.
 4. Lock your screen or sign out when you step away.
 
 [IMAGE EXAMPLE: The P21 sign-in window. The title shows which system you are signing in to; this one says PLAY]
@@ -52,7 +52,7 @@ Stock and order status in the P21Play System lag behind live P21. When an exerci
 | Window tabs | Across the top of each window | Move between the main record and its detail |
 | Fields | Inside each tab | Hold one value each: an ID, a date, a quantity |
 
-The first time you open each window, click through every tab and write down what each one holds.
+The first time you open each window, click through every tab and note the information each one holds.
 
 > 💡 KEY TAKEAWAY: Your user ID is your signature in P21. Use only your own, and never share your password.
 
@@ -202,7 +202,7 @@ One customer has many ship-to's and many contacts. Some companies have several c
 | COD | Take the order; payment by credit or debit card only, at pickup or before delivery. The branch takes no cash |
 | Hold | Take the order, tell the customer you need to check one thing, and send it to accounting. When accounting is unavailable, bring in your Manager. Only accounting or a Manager releases a hold. |
 
-> 📌 INDUSTRY INSIGHT: Large customers often have many accounts. A paper company may have one account per mill; an equipment dealer may have one per store. The company alone rarely tells you which account to use. The physical address and the ship-to list do.
+> 📌 INDUSTRY INSIGHT: Large customers often have many accounts. A paper company may have one account per mill; an equipment dealer may have one per store. The company name alone narrows down which account to use. Be sure by checking the physical address and the ship-to IDs.
 
 ### What to say as you look
 
@@ -232,7 +232,7 @@ Most requests come down to three questions: do you have it, where is it, and whe
 | Where | What to read | What it tells you |
 |---|---|---|
 | Main screen | Item ID and description | What the item is |
-| Inventory tab | Location, net quantity available, and UOM for every location | How many you can promise |
+| Inventory tab | Location, net quantity available, and UOM | How many you can promise |
 | Open PO tab | PO number, quantity, expected date | When more arrives |
 | Open Order tab | Orders holding stock | Who the allocated stock belongs to |
 | Substitute tab | Approved alternate items | What to offer when the item is out |
@@ -334,22 +334,6 @@ Order Inquiry shows one order from entry to invoice. Open it by order or by item
 | "Where's my order?" | Order Inquiry | Status, shipments, carrier |
 | "What did I pay last time?" | F8, Customer Sales History | Price on the most recent line for that item |
 | "Did you already quote this?" | F8, Open Quotes | Quote number, items, and expiration |
-
-### Case study: the outage hose
-
-A practice caller, a maintenance planner at Southeastern Paper Mill, calls: "We need the same steam hoses you made us for the outage last spring. Six of them."
-
-1. **F8.** The rep searches "SOUTHEAST" and gets two accounts: the mill and the box plant. The planner confirms the mill on Mill Road.
-2. **Credit Status.** The account shows Good, on Net 30 terms.
-3. **Customer Notes.** "PO required on every order. Deliver to the storeroom dock."
-4. **Customer Sales History.** The rep sets the date range to March through May of last year and filters on "steam." One line: six 1 in steam hose assemblies, 25 FT each, EA.
-5. **Order Inquiry.** The order also carried twelve interlocking clamps. The rep reads both lines back.
-6. **Changes.** The planner confirms the same length, same ends, same 150 psi steam service.
-7. **F2.** The rep checks bulk steam hose: 140 FT net available, 150 FT needed. One 100 FT reel arrives on an open PO in two days.
-8. **Reels and remnants.** The rep has the warehouse check the reels and the remnant rack for continuous 25 FT lengths before promising a date.
-9. The rep gives the planner a real ready date, gets the new PO number, and moves to Order Entry (Module 6).
-
-The planner described the hose in one sentence. Sales history supplied the item, the length, the ends, and the clamps. The stock check caught a 10 FT shortfall before anyone promised it.
 
 > 💡 KEY TAKEAWAY: Sales history answers "what did we sell them" with facts. Check it before you ask the customer to describe the part again.
 
