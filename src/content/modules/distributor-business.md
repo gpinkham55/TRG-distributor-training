@@ -12,7 +12,7 @@ A distributor is a business-to-business (B2B) intermediary that buys products di
 
 A retail store sells individual items to everyday consumers. A distributor operates further up the supply chain. It manages the customer relationships and acts as the sales, warehousing, and logistics arm for manufacturers, who prefer to focus on making products and leave thousands of individual customer accounts to the distributor.
 
-This module covers how our business works, who our customers are, what they buy from us, and how we process these transactions.
+This module covers how our distributor business works, who our customers are, what they buy from us, and how we process these transactions.
 
 ### Learning objectives
 
@@ -30,13 +30,7 @@ After this module you will be able to:
 
 A distributor buys products from manufacturers in bulk, stocks them near the customer, adds value by building and cutting parts to order, and sells them in the quantities and on the timeline the customer needs.
 
-| Link in the chain | Role | Example |
-|---|---|---|
-| Manufacturer | Makes bulk hose, fittings, gasket sheet, belting, seals | A hose mill sells hydraulic hose on 250 ft reels |
-| Distributor | Stocks a wide range locally, builds and cuts to order, gives technical help, delivers | The branch cuts 6.5 ft of hose, crimps two fittings, tests it, and ships it the same day |
-| End user | Installs and runs the product | A paper mill maintenance crew replaces a burst hose on a press |
-
-Manufacturers sell in bulk. The distributor sells one hose, one gasket, or one fitting when the customer needs it.
+Manufacturers sell in bulk. The distributor stocks the bulk items and sells one hose, one gasket, or one fitting when the customer needs it.
 
 [IMAGE EXAMPLE: Flow graphic: hose mill and gasket sheet maker on the left, the branch warehouse and fabrication shop in the middle, a paper mill, a farm, a chemical plant, and an excavator on the right]
 
@@ -45,12 +39,12 @@ Manufacturers sell in bulk. The distributor sells one hose, one gasket, or one f
 | Value added | What it means for the customer |
 |---|---|
 | Local inventory | Parts on the shelf today |
-| Breadth | Hose, fittings, gaskets, seals, and belting from one source and one invoice |
+| Breadth | Hose, fittings, gaskets, seals, and belting from one source |
 | Fabrication | Hose assemblies, cut gaskets, and kits built to the customer's spec |
 | Technical knowledge | Help choosing the right product for the pressure, temperature, and media |
-| Speed | Counter pickup, local delivery, and emergency service when a line is down |
-| Records | Order history, so a customer can reorder "the same as last time" |
-| Accountability | Assemblies built and tested to published guidelines, with a tag the customer can trace back to the branch |
+| Speed | Counter pickup, local delivery, after hours and emergency service |
+| Records | Customer order history and manufacturer purchase history |
+| Reliability | Technical expertise with knowledge of and adherence to industry standards |
 
 ### What we sell and what we make
 
@@ -60,24 +54,9 @@ Manufacturers sell in bulk. The distributor sells one hose, one gasket, or one f
 | Hydraulic hose and fittings | Bulk hose, fittings, adapters | Crimped assemblies, tested and tagged | 7 |
 | Pneumatic hose and tubing | Tubing, push-to-connect fittings, couplers | Air hose assemblies | 8 |
 | Hose assemblies and kits | Finished assemblies in stock for repeat customers | Assemblies to the customer's spec | 9 |
-| Sheet rubber and gasket materials | Full rolls and sheets | Cut pieces by the square inch or square foot | 10 |
+| Sheet rubber and gasket materials | Full rolls and sheets | Cut parts to the customer's spec | 10 |
 | Flanges and gaskets | Standard ring and full-face gaskets | Gaskets cut to drawings | 11, 12 |
 | Expansion joints, belting, and sealing | O-rings, packing, V-belts | Cut belting, O-ring cord, kits | 16 |
-
-### Case study: one burst hose
-
-A practice caller, a maintenance planner at Southeastern Paper Mill, calls. A hose on the No. 2 paper machine burst and the machine is down. Here is what each person does.
-
-1. The inside sales rep confirms the account and the ship-to, then asks the STAMPED questions: size, temperature, application, media, pressure, ends, and delivery.
-2. The planner reads the layline from the failed hose. It is a 1 in steam hose with ground joint couplings.
-3. The rep checks stock in P21: bulk steam hose is on the shelf, and so are the couplings and interlocking clamps.
-4. The rep enters the order, sends an order acknowledgement to the customer, and prints the pick ticket for the shop and warehouse.
-5. The shop builds and tests the assembly and tags it. The warehouse stages it for delivery.
-6. The driver delivers the assembly. The sale goes into the customer's sales history, and the next reorder starts from that record.
-
-Each step depended on the one before it. A wrong layline reading or a missed clamp would have sent the wrong hose and kept the machine down.
-
-> 💡 KEY TAKEAWAY: Get the spec right, build it right, and deliver it when you said you would. Customers reorder from the branch that does all three every time.
 
 ## 1.2 Customers, Markets, and How They Buy
 
@@ -88,12 +67,12 @@ Distributors serve seven main customer types, and each one buys differently: wha
 | Plant maintenance (MRO) | Maintenance planner, storeroom buyer, purchasing | Speed, the right part, uptime | "Our press hose blew. We need one built today." |
 | Manufacturer (OEM) | Purchasing, production planning | Consistent quality, on-time repeat deliveries, price | "Ship 2,000 of part #4471 gaskets every month." |
 | Agriculture | Farm owner, operator, equipment dealer | Fast turnaround in planting and harvest, field-ready parts | "My sprayer hose split. Can you make one while I wait?" |
-| Construction and equipment | Mechanic, fleet manager, contractor | Getting machines back to work | "The excavator's boom hose is out on the job site." |
-| Municipal and utilities | Fleet or plant supervisor, city purchasing | Correct paperwork, contract pricing, reliability | "We need a quote for the sanitation department on their blanket PO." |
+| Construction and equipment | Mechanic, fleet manager, contractor | Getting machines back to work | "The excavator's boom hose is out on the job site. Can you make one now so they can get back to work?" |
+| Municipal and utilities | Fleet or plant supervisor, city purchasing | Correct paperwork, contract pricing, reliability | "We need the Heil brake hose for the sanitation department on their blanket PO." |
 | Other distributors and resellers | Buyer at the other company | Price, availability, fast shipping | "I need all the 2 inch suction hose you have in stock. What's the best price you can give me?" |
 | Walk-in and cash customers | Anyone at the counter | Speed and a straight answer | "You got a ninety degree connector to connect an air hose to a vacuum pump?" |
 
-> 📌 INDUSTRY INSIGHT: **MRO** (maintenance, repair, and operations) customers buy to keep equipment running, often in a hurry. **OEM** (original equipment manufacturer) customers buy parts that go into the products they build, usually on a schedule. Most branches serve both and handle them very differently.
+> 📌 INDUSTRY INSIGHT: Although calls and requests may come in a variety of ways from a variety of customer types, they all come down to this: a customer has a problem that they hope we can help them fix. When we have a solution that helps them fix their problem, they remember us the next time the problem arises.
 
 ### How requests arrive
 
@@ -102,22 +81,10 @@ Distributors serve seven main customer types, and each one buys differently: wha
 | Phone call | The most common channel for urgent requests; the caller often describes the part by what it does |
 | Text message | Quick photos of a fitting or a hose layline; confirm the details before you act |
 | Email | Purchase orders, quote requests, drawings, and spec sheets |
-| Counter walk-in | The customer brings the old part; measure it, identify it, and match it |
+| Counter walk-in | The customer brings the old part; measure it, identify it, and duplicate it. Improve it if possible. |
 | Outside sales rep | The rep brings in a quote request or order from a customer visit |
 
 Every request, from any channel, follows the same path: identify the customer, understand the need, find or build the part, and confirm price, quantity, and delivery.
-
-### How customers pay
-
-| Term | Meaning |
-|---|---|
-| Purchase order (PO) | The customer's written authority to buy; most businesses require one on every order and invoice |
-| Blanket PO and release | One PO covers many orders over time; each shipment carries a release number |
-| Net terms (Net 30, Net 60) | The invoice is due 30 or 60 days after it is issued |
-| Discount terms (2% 15, Net 60) | 2% off if paid within 15 days, otherwise due in 60 |
-| COD (cash on delivery) | Paid by credit or debit card only, at pickup or before delivery. The branch takes no cash |
-
-> ⚠️ SAFETY & COMPLIANCE: Never promise to ship to a customer whose account is on credit hold without approval from accounting or your Manager. Take the order, explain politely that you need to check one thing, and route it to accounting. When accounting is unavailable, bring in your Manager.
 
 ### The four industries
 
@@ -138,7 +105,7 @@ This course draws its examples from four industries that use large amounts of ho
 
 [IMAGE EXAMPLE: An excavator at work. Hydraulic hoses run along the boom to the cylinders]
 
-> 📌 INDUSTRY INSIGHT: Mills plan **outages** months ahead. A buyer may ask for a quote on 200 gaskets with pricing held for 60 days. A wrong price or lead time on an outage quote can cost the next year's business. Agriculture is different: a broken hose in harvest is an emergency, and the farmer often shows up at the counter with the failed part in hand.
+> 📌 INDUSTRY INSIGHT: Mills plan **outages and preventive maintenance shutdowns** months ahead. A buyer may ask for a quote on 200 gaskets with pricing held for 60 days. Deliver what you promise on this outage and you're almost guaranteed to get the order on all future outages. Agriculture is different: a broken hose in harvest is an emergency, and the farmer often shows up at the counter with the failed part in hand.
 
 > 💡 KEY TAKEAWAY: The same products show up in all four industries. What changes is the media, the pressure, the temperature, and the urgency. Ask about media, pressure, temperature, and urgency on every request.
 
@@ -197,28 +164,11 @@ Every hose request starts with the same seven questions. Module 4 teaches each o
 | E | Ends: couplings and how they attach | Ground joint couplings, interlocking clamps |
 | D | Delivery: when and how it gets there | Same day, branch truck |
 
-> 💡 KEY TAKEAWAY:  STAMPED tells you what the customer needs. Standards tell you how to build it. Materials tell you what it can survive. You need all three before you quote.
-
-## 1.4 Branch Roles and the Daily Workflow
-
-Every request passes through several hands before it becomes an invoice.
-
-### Who does what
-
-| Role | Main job | What they need from you |
-|---|---|---|
-| Counter sales | Serves walk-in customers, identifies parts, sells from stock, writes will-call orders | A clear spec and the right account before the sale |
-| Inside sales and customer service | Answers phone and email, quotes, enters orders, follows up | Complete orders: PO, ship-to, contact, required date |
-| Outside sales | Visits customers, finds new business, brings in quotes and orders | Fast, accurate quotes and updates on open orders |
-| Warehouse | Receives, puts away, picks, stages, ships, counts | Correct item IDs, quantities, and units on every order |
-| Shop and fabrication | Builds assemblies, cuts gaskets and sheet, tests and tags | A complete spec and a realistic promise date |
-| Purchasing | Buys stock and special orders, manages vendors, arranges vendor returns | Special-order details and the customer's required date |
-| Delivery driver | Runs the branch truck route, collects signatures, brings back returns | Orders staged by route with correct paperwork |
-| Branch Manager | Approves credit releases, pricing exceptions, returns, and adjustments | The facts, early, when something is outside the normal path |
+> 💡 KEY TAKEAWAY: STAMPED tells you what the customer needs. Standards tell you how to build it. Materials tell you what it can survive. You need all three before you quote.
 
 ### The order life cycle
 
-Every order follows the same steps. The source changes: the shelf, the shop, or a vendor.
+Every order follows the same steps.
 
 1. **Request.** A call, email, text, counter visit, or sales rep brings in a need.
 2. **Identify.** Confirm the customer account, ship-to, and contact.
@@ -233,20 +183,7 @@ Every order follows the same steps. The source changes: the shelf, the shop, or 
 
 [IMAGE EXAMPLE: Order sourcing: one saved order fills from stock, the shop, a special order, or a direct ship, and every path ends in one invoice]
 
-Stock, shop, and special-order lines all pass through the branch; a direct-ship line goes from the vendor to the customer and still invoices from the branch.
-
-### Counter sales
-
-Handle every counter sale in this order:
-
-1. Greet the customer and ask for the account name or number. Cash customers use the branch's cash sales account.
-2. Ask what the part does before you ask what it is. A customer holding a failed hose knows where it went and what it carried.
-3. Measure and identify the old part: ID, length, fittings, threads, layline. Never guess a thread by eye.
-4. Check stock and price in P21. If it needs building, give an honest ready time from the shop.
-5. Enter the order, take payment or confirm the PO, and print the paperwork.
-6. Read the order back before the customer leaves.
-
-> ⚠️ SAFETY & COMPLIANCE: Treat a customer's failed hose as chemical-soaked until you know what it carried. Ask before you handle it, and wear gloves.
+Stock, shop, and special-order lines all pass through the branch; a direct-ship line goes from the vendor to the customer and invoices from the branch.
 
 ### Will call, picking, and staging
 
@@ -255,10 +192,6 @@ Handle every counter sale in this order:
 - **Stage by destination.** Branch truck orders by salesperson/route, freight and parcel orders by carrier, will-call orders in the will-call area.
 - **Tag will-call orders** with the customer name, order number, and PO, then let the customer know it is ready.
 - **At pickup**, confirm who is picking up and get a signature on the pick ticket or packing list.
-
-### Vendor returns
-
-The branch returns two kinds of product to vendors: overstock (unsold stock, usually with a restocking fee and a time limit) and defective product (through the vendor's RMA and warranty process). Purchasing arranges both. Module 15 covers returns in full.
 
 > 💡 KEY TAKEAWAY: Every step depends on the one before it being done right. A mistake in one step makes each step after more difficult and prone to subsequent errors. Do the job right every step of the way.
 
@@ -291,7 +224,7 @@ Prophet 21 (P21) records every step of the order life cycle. This section is a m
 
 1. Print the pick ticket from the **Front Counter** tab of the order.
 2. Reprint a pick ticket from the **Shipping** module when you need another copy.
-3. Confirm the shipment in the **Shipping** module.
+3. After the customer takes possession, **confirm** the shipment in the **Shipping** module.
 4. The confirmed shipment creates the invoice. Confirm only what actually shipped.
 
 ## 1.6 What If, Rookie Mistakes, and Safety
@@ -329,13 +262,11 @@ The one shop rule every trainee follows from the first day: wear safety glasses 
 | Moving reels and pallets | Use the forklift or reel stand only if you are trained and authorized | OSHA 1910.178, powered industrial trucks |
 | Handling chemicals or a chemical-soaked part | Read the SDS, wear the listed protection | OSHA 1910.1200, hazard communication |
 
-Three hazards from the products we sell come up again and again in this course:
+Three hazards from the products we sell. These repeat throughout the course.
 
 1. **Hydraulic fluid injection.** A pinhole leak at high pressure can push oil through skin. Never use a hand to find a hydraulic leak. Pass cardboard near the hose to find the leak. Then shut down and relieve pressure before anyone touches it.
 2. **Steam.** Steam service needs steam-rated hose, steam fittings, and the right clamps. A wrong substitute can burst and cause severe burns.
 3. **Chemicals.** The wrong hose or gasket in chemical service can fail and release the chemical. Always confirm compatibility.
-
-> ⚠️ SAFETY & COMPLIANCE: Wear safety glasses whenever you cut or operate equipment. This rule has no exceptions. The safest answer to a customer is sometimes "Let me check that with my Manager." Never guess on steam, chemicals, or high-pressure hydraulics.
 
 ## 1.7 Words You'll Hear on Day One
 
@@ -363,12 +294,9 @@ Three hazards from the products we sell come up again and again in this course:
 | Layline | The printing along a hose: size, type, pressure, maker |
 | Flange | The flat ring at a pipe joint, bolted together with a gasket between |
 | STAMPED | Size, Temperature, Application, Media, Pressure, Ends, Delivery |
-| EA, SI, SF, FT | Each, square inch, square foot, foot. EA, SI, and SF are the most common units of measure |
+| UOM | Each, square inch, square foot, foot. EA, SI, and SF are the most common units of measure |
 | SDS | Safety Data Sheet: the maker's document on a chemical's hazards and handling |
 | RMA | Return merchandise authorization: approval to return a product |
-| ERP | The business system (Prophet 21) used for customers, items, orders, purchasing, and inventory |
-
-> 💡 KEY TAKEAWAY: When a customer uses a term you don't know, ask: "Let me make sure I get this right." Never guess.
 
 ## 1.8 Practice, Knowledge Check, and Module Quiz
 
@@ -377,7 +305,6 @@ Three hazards from the products we sell come up again and again in this course:
 1. **Find the customer.** Search for one of your branch's large accounts by part of its name, then by phone number. Write down the customer ID, the number of ship-tos, and the terms.
 2. **Find an item.** Look up a stocked hose and a stocked fitting. Write down the net quantity available and the unit of measure for each.
 3. **Follow an order.** Open a recent order for that customer in Order Inquiry. Write down each line's item, quantity, and unit.
-4. **Walk the branch.** With your Manager, find the counter, the will-call area, the staging area, the remnant rack, and the shop. Write down who works in each.
 
 ### Knowledge check (practice)
 

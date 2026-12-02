@@ -132,13 +132,9 @@ The module page frame ("Finish this module", quiz buttons). Nothing flagged.
 
 | Line | Original | Pattern | Proposed rewrite | Note |
 |---|---|---|---|---|
-| 15 | This module covers how our business works, who our customers are, what they buy from us, ... | Copy that talks about itself | (no change) | Recommend keep. See decision 1. |
-| 69 | Here is what each person does. | Copy that talks about itself | (cut) | Proposed cut. The numbered steps follow directly. |
-| 80 | Customers reorder from the branch that does all three every time. | Flagged word (stays, lands, every time) | Customers reorder from the branch that does all three on every order. |  |
-| 143 | The same products show up in all four industries. What changes is the media, the pressure, the temperature, and the urgency. Ask about media, pressure, temperature, and urgency on every request. | Redundant or wordy | All four industries use the same products. The media, pressure, temperature, and urgency differ. Ask about all four on every request. |  |
-| 200 | STAMPED tells you what the customer needs. Standards tell you how to build it. Materials tell you what it can survive. You need all three before you quote. | List of three for rhythm | Before you quote, know three things: what the customer needs (STAMPED), how to build it (the standard), and what the part must handle (the material). | Also removes a double space after "KEY TAKEAWAY:". |
-| 204 | Every request passes through several hands before it becomes an invoice. | Figurative language, idiom, or shorthand | Several people handle every request before it becomes an invoice. |  |
-| 267 | This section is a map of the windows; | Figurative language, idiom, or shorthand | This section lists the windows in order; |  |
+| 110 | The same products show up in all four industries. What changes is the media, the pressure, the temperature, and the urgency. Ask about media, pressure, temperature, and urgency on every request. | Redundant or wordy | All four industries use the same products. The media, pressure, temperature, and urgency differ. Ask about all four on every request. |  |
+| 167 | STAMPED tells you what the customer needs. Standards tell you how to build it. Materials tell you what it can survive. You need all three before you quote. | List of three for rhythm | Before you quote, know three things: what the customer needs (STAMPED), how to build it (the standard), and what the part must handle (the material). | Also removes a double space after "KEY TAKEAWAY:". |
+| 200 | This section is a map of the windows; | Figurative language, idiom, or shorthand | This section lists the windows in order; |  |
 
 ### Module 2: P21 Navigation and Inquiry
 
