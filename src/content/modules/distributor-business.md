@@ -8,7 +8,11 @@ status: published
 summary: How a rubber, hose, and gasket distributor works, who buys from us and how they pay, the standards and materials we work with, how an order moves from request to invoice, and how a sale moves through P21.
 ---
 
-A rubber, hose, and gasket distributor stocks parts close to the customer, builds assemblies and cuts gaskets to order, and answers technical questions. This module covers how the business works, who buys from us, the standards and materials we work with, how an order moves from request to invoice, and how a sale moves through Prophet 21 (P21).
+A distributor is a business-to-business (B2B) intermediary that buys products directly from manufacturers in bulk, stores them in a warehouse, and resells them to commercial buyers, retailers, or contractors.
+
+A retail store sells individual items to everyday consumers. A distributor operates further up the supply chain. It manages the customer relationships and acts as the sales, warehousing, and logistics arm for manufacturers, who prefer to focus on making products and leave thousands of individual customer accounts to the distributor.
+
+This module covers how our business works, who our customers are, what they buy from us, and how we process these transactions.
 
 ### Learning objectives
 
