@@ -18,14 +18,13 @@ This module covers how our business works, who our customers are, what they buy 
 
 After this module you will be able to:
 
-1. Explain what value a distributor adds between the manufacturer and the end user.
-2. Describe the main customer types, how each one buys, and how each one pays.
-3. Describe where our products are used in pulp and paper, agriculture, chemical manufacturing, and heavy equipment.
-4. Identify the industry standards (NAHAD, ARPM, ASTM, ASME, SAE, OSHA) and what each one covers.
-5. Match the common rubber and plastic materials, where they are used and where they should be avoided.
-6. Follow a customer request through the business from call to delivery.
-7. Trace one sale through the P21 windows used at each step.
-8. Spot the most common rookie mistakes and the safety hazards common to our industry.
+1. Explain what makes a distributor valuable.
+2. Describe the different customer types and their behaviors.
+3. Describe our products and where they are used.
+4. Recognize and identify the industry standards (NAHAD, ARPM, ASTM, ASME, SAE, OSHA).
+5. Understand where certain products should be used and where they should be avoided.
+6. Track a customer's request in Prophet 21 from the call to the delivery.
+7. Spot the most common rookie mistakes and the safety hazards common to our industry.
 
 ## 1.1 What a Distributor Does
 
