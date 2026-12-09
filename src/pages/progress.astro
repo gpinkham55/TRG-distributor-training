@@ -17,10 +17,21 @@ import { u } from '../lib/url';
         </tbody>
       </table></div>
       <p id="final"></p>
+      <h2>Competencies</h2>
+      <p>Each competency score comes from your best quiz scores on the modules that teach it. 80% or higher is Proficient.</p>
+      <div class="tw"><table>
+        <thead><tr><th>Group</th><th>Score</th><th>Competencies</th></tr></thead>
+        <tbody id="comp"></tbody>
+      </table></div>
+      <h2>Practical sign-offs</h2>
+      <p>Your supervisor watches you do each task and signs it off.</p>
+      <ul id="signs"></ul>
     </div>
   </div>
   <script>
     import { supabase } from '../lib/supabase';
+    import { groupScores, badge, type Group } from '../lib/competency';
+    const esc = (s: unknown) => String(s ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]!));
     (async () => {
       if (!supabase) return;
       const { data } = await supabase.auth.getSession();
@@ -55,6 +66,21 @@ import { u } from '../lib/url';
           document.getElementById('final')!.textContent = `Final exam: best score ${b.pct}%${b.passed ? ', passed' : ''}.`;
         }
       }
+      // Competency scores by group, then sign-offs.
+      const [sc, gr, sk, so] = await Promise.all([
+        supabase.rpc('competency_scores', { p_user: user.id }),
+        supabase.from('competency_groups').select('code, title, sort').order('sort'),
+        supabase.from('skills').select('id, module_id, title').order('module_id'),
+        supabase.from('skill_signoffs').select('skill_id, signed_at').eq('user_id', user.id),
+      ]);
+      const G = (gr.data || []) as Group[];
+      const S = (sc.data || []) as any[];
+      const gs = groupScores(S, G);
+      document.getElementById('comp')!.innerHTML = G.map((g) => `<tr><td>${esc(g.title)}</td><td>${badge(gs.get(g.code))}</td><td><small>${
+        S.filter((x) => x.group_code === g.code).map((x) => `${esc(x.title)}: ${x.score === null ? 'not yet trained' : x.score + '%'}`).join('<br>')}</small></td></tr>`).join('');
+      const signed = new Map((so.data || []).map((x: any) => [x.skill_id, x.signed_at]));
+      document.getElementById('signs')!.innerHTML = (sk.data || []).map((k: any) =>
+        `<li>Module ${k.module_id}: ${esc(k.title)}. ${signed.has(k.id) ? `<span class="badge done">Signed off</span> ${esc(new Date(signed.get(k.id)).toLocaleDateString())}` : '<span class="badge">Not yet</span>'}</li>`).join('');
     })();
   </script>
 </Base>
