@@ -6,6 +6,10 @@ minutes: 210
 signoff: false
 status: published
 summary: Why P21 and the shelf drift apart, cycle, annual, and spot counts, counting hose, sheet, and remnants, variances and adjustments, min and max, and replenishment.
+version: "1.0"
+last_reviewed: "2026-11-11"
+owner: Training Administrator
+review_cycle_months: 12
 ---
 
 Every answer you give a customer about stock depends on P21 matching the shelf. Counts keep them accurate. Replenishment keeps the right items on the shelf and dead stock to a minimum. Inventory inaccuracy means promising stock that isn't there or buying stock you already have. This module covers cycle, annual, and spot counts, variances and adjustments, min and max, and replenishment.

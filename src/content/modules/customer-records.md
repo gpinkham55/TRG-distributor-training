@@ -6,6 +6,10 @@ minutes: 180
 signoff: false
 status: published
 summary: Add and maintain contacts and ship-to's in P21, with the tax, carrier, freight, and delivery settings on each ship-to, and know which records belong to your Manager or accounting.
+version: "1.0"
+last_reviewed: "2026-11-10"
+owner: Training Administrator
+review_cycle_months: 12
 ---
 
 Every quote, order acknowledgment, pick ticket, packing list, and invoice pulls its data from the customer record. A wrong contact email loses the quote. A wrong ship-to sends the truck to the wrong gate. A wrong tax setting bills tax the customer does not owe, or leaves the branch owing tax it never collected. This module teaches you to add and maintain the two records you will change most: **contacts** and **ship-to's**, with the tax, carrier, and delivery settings on each ship-to.

@@ -6,6 +6,10 @@ minutes: 180
 signoff: false
 status: published
 summary: How purchase needs start, purchase orders and purchasing units in P21, lead times and promise dates, special orders and direct ships, receiving and putaway, the three-way match, and problems at the dock.
+version: "1.0"
+last_reviewed: "2026-11-10"
+owner: Training Administrator
+review_cycle_months: 12
 ---
 
 Every item a branch sells has to first be purchased. Purchasing keeps stock on the shelf and gets special orders moving. Receiving checks what arrived, tells P21 it is here, puts it where it belongs, and moves special orders on to the customer. Receive every shipment the day it arrives so the shelves get restocked, customers get their backorders and special orders, and vendors' invoices get paid on time. This module covers purchase orders in P21, lead times and promise dates, special orders and direct ships, receiving, and problems at the dock.

@@ -1,6 +1,6 @@
 # TRG Distributor Training: context for Claude Code
 
-Generic four-week training course for any TRG branch or distributor (industrial rubber, hose, and gasket). Separate from the MR&G training site. Owner: Greg. Repo is public.
+Four-week training course for Montgomery Rubber & Gasket (MR&G) employees (industrial rubber, hose, and gasket). It is the Level 1 Foundations certification of TRG University 2.0. Decided 2026-12-09: the course becomes fully MR&G-specific; existing modules are still generic TRG until MR&G source material is worked in. Owner: Greg. Repo is public.
 
 ## Stack
 - Astro 4 static site, built and deployed to GitHub Pages by `.github/workflows/deploy.yml` on every push to `main`. Pages source must be set to "GitHub Actions".
@@ -9,7 +9,7 @@ Generic four-week training course for any TRG branch or distributor (industrial 
 - `.github/workflows/keepalive.yml` pings Supabase every 3 days so the free project does not pause.
 
 ## Content
-- One file per module in `src/content/modules/<slug>.md`. Frontmatter: number, title, week, minutes, signoff, status (draft or published), summary.
+- One file per module in `src/content/modules/<slug>.md`. Frontmatter: number, title, week, minutes, signoff, status (draft or published), summary, and the governance fields version, last_reviewed (YYYY-MM-DD), owner (a role, default Training Administrator), review_cycle_months (default 12). Raise the version and last_reviewed when a module's content changes.
 - The outline is `src/data/syllabus.ts`; module slugs there must match the content file names and the `modules` rows in `supabase/schema.sql`.
 - Callouts: a blockquote starting with 💡, ⚠️, or 📌 becomes a styled box. A paragraph `[IMAGE EXAMPLE: ...]` becomes an image placeholder, or the picture `public/img/modules/<slug>-<n>.jpg|png|webp` when that file is in the repo (n counts placeholders in the module from 1). `public/img/modules/README.md` lists every slot; regenerate it when placeholders change. All handled in `src/lib/callouts.mjs`.
 - Quizzes: no test-out. Each module quiz is 10 questions, 80% to pass, 3 tries. Scenario questions (codes `Mxx-S1`, `Mxx-S2`, ...) appear on every attempt; the rest are drawn from the module's 25-question pool. Final exam: 48 questions, 85%, 2 tries.
@@ -35,6 +35,12 @@ Generic four-week training course for any TRG branch or distributor (industrial 
 - Incorrect: "A complete order becomes a clean pick, a correct build, an on-time delivery, and an invoice the customer pays without a call."
 - Correct: "Every step depends on the one before it being done right. A mistake in one step makes each step after more difficult and prone to subsequent errors. Do the job right every step of the way."
 - Incorrect: "Excellence ensures operational harmony." Correct: "Do the job right every step of the way."
+
+## TRG University 2.0
+- Build on this Astro + Supabase site (no Next.js rewrite). TRG-Academy repo stays unused for now. No AI tutor until after Phase 3.
+- 18 competencies (T1 to T11, C1 to C6, P1 to P3) in 6 groups; dashboards show the 6 group scores first. Each module maps to one primary competency (weight 1) and up to three secondary ones (weight 0.5) in `module_competencies`. `competency_scores()` computes scores from the best graded module quiz. Bands: 90+ Expert, 80+ Proficient, 70+ Developing, below 70 Needs Improvement.
+- Practical sign-offs in Phase 1: Modules 7 (thread ID), 9 (crimp check), and 12 (cut to print), seeded in `skills`. Safety is scored like the other competencies, with no separate gate.
+- Database roles stay trainee, instructor, admin. The site shows instructor as Supervisor and admin as Training Administrator.
 
 ## Database
 - `supabase/schema.sql` is re-runnable. Run it in the Supabase SQL Editor after any change.

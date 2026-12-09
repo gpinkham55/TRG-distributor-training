@@ -6,6 +6,10 @@ minutes: 210
 signoff: false
 status: published
 summary: The main industrial hose families, suction and discharge, cam and groove, ground joint, universal, threaded, and flanged couplings, attachment methods and steam rules, and industrial hose in P21.
+version: "1.0"
+last_reviewed: "2026-11-10"
+owner: Training Administrator
+review_cycle_months: 12
 ---
 
 Industrial hose moves water, air, steam, chemicals, and bulk material in every plant, farm, and job site. This module covers the main hose families, the couplings that go on them, and how couplings are held on the hose. It builds on the STAMPED method and the ratings in Module 4. Module 7 covers hydraulic hose; Module 8 covers pneumatic tubing; Module 9 covers building assemblies as kits.

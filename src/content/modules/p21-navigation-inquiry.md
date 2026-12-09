@@ -6,6 +6,10 @@ minutes: 180
 signoff: false
 status: published
 summary: Move around Prophet 21 with the menus and shortcuts, then look up a customer, an item with its stock by location, a customer's price, and a customer's past orders.
+version: "1.0"
+last_reviewed: "2026-11-11"
+owner: Training Administrator
+review_cycle_months: 12
 ---
 
 Prophet 21 (P21) holds every customer, item, order, quote, and purchase order the branch has. This module teaches you to move around P21 and look things up fast. You will use three lookups on almost every request: the customer, the item and its stock, and what the customer bought before. This module reads records; Module 3 teaches you to change them.

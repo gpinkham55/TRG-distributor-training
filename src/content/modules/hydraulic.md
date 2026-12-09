@@ -3,9 +3,13 @@ number: 7
 title: Hydraulic Hose, Fittings, and Threads
 week: 2
 minutes: 240
-signoff: false
+signoff: true
 status: published
 summary: Hydraulic hose types and laylines, fluids, temperature, and impulse, the thread and connection families, how fittings seal, leaks and installation, identifying a thread with calipers and gauges, fitting styles, quick couplers, crimping basics, and hydraulic safety.
+version: "1.0"
+last_reviewed: "2026-11-10"
+owner: Training Administrator
+review_cycle_months: 12
 ---
 
 Hydraulic hoses are pressurized lines that help machinery and heavy equipment perform work, sometimes under thousands of psi. They are the most common hose assemblies a branch builds. They are also the most dangerous to get wrong. This module covers hydraulic hose types, fluids and ratings, the thread and connection families, how fittings seal and why they leak, how to identify a fitting with calipers and gauges, fitting styles, and hydraulic safety. Module 9 covers building and testing assemblies.

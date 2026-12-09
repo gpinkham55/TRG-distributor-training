@@ -6,6 +6,10 @@ minutes: 240
 signoff: false
 status: published
 summary: Enter clean orders and kit items in P21, choose line dispositions, check price in Sales Pricing Inquiry, calculate margin, build and convert quotes, and follow an order from pick ticket to invoice.
+version: "1.0"
+last_reviewed: "2026-11-11"
+owner: Training Administrator
+review_cycle_months: 12
 ---
 
 An order tells the warehouse what to pick, the shop what to build, the driver where to go, and accounting what to bill. Every one of those steps starts with the order you entered. A mistake on the order entry becomes a wrong pick, a wrong build, a wrong delivery, or a wrong invoice. This module walks through order entry and quoting in P21, then pick tickets, shipping, invoicing, and order follow-up.

@@ -6,6 +6,10 @@ minutes: 210
 signoff: false
 status: published
 summary: Rubber expansion joints, conveyor and drive belting, O-rings, packing, and mechanical seals, quoting them in P21, then the capstone scenarios and the final exam.
+version: "1.0"
+last_reviewed: "2026-11-11"
+owner: Training Administrator
+review_cycle_months: 12
 ---
 This last module covers three more product lines most branches sell: rubber expansion joints, belting, and fluid sealing (O-rings, packing, and mechanical seals). Each one is sold by the same method as hose: get every spec, match the material to the media, and confirm before you order. A missed spec on an expansion joint or a seal shuts down a pump or a pipeline the same way a wrong hose does. The module ends with the capstone scenarios and the final exam, which use every part of the course.
 
