@@ -51,6 +51,8 @@ import { u } from '../lib/url';
     const SYL: Syl[] = JSON.parse(document.getElementById('a-syl')!.textContent || '[]');
     const msg = document.getElementById('a-msg')!;
     const fail = (t: string) => { msg.textContent = t; msg.className = 'msg err'; };
+    // Database roles keep their names; the site shows the TRG University titles.
+    const roleLabel = (r: string) => ({ instructor: 'Supervisor', admin: 'Training Administrator' }[r] ?? r);
     const esc = (s: unknown) => String(s ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]!));
     const hm = (sec: number) => {
       if (!sec) return '0m';
@@ -104,7 +106,7 @@ import { u } from '../lib/url';
       const body = document.querySelector('#a-sum tbody')!;
       body.innerHTML = rows.map((r, i) => {
         const s = summary(r);
-        return `<tr data-i="${i}"><td>${esc(r.u.email)}${r.u.role !== 'trainee' ? ` <span class="badge">${esc(r.u.role)}</span>` : ''}</td>
+        return `<tr data-i="${i}"><td>${esc(r.u.email)}${r.u.role !== 'trainee' ? ` <span class="badge">${esc(roleLabel(r.u.role))}</span>` : ''}</td>
           <td>${esc(r.u.full_name)}</td><td>${s.done} of ${SYL.length}</td><td>${mins(s.course)}</td><td>${mins(s.quiz)}</td><td>${mins(s.course + s.quiz)}</td>
           <td>${s.passed} of ${SYL.length}</td><td>${esc(s.final) || 'Not taken'}</td><td>${esc(day(r.last))}</td></tr>`;
       }).join('');
@@ -167,13 +169,13 @@ import { u } from '../lib/url';
         const out = [head];
         for (const r of rows) for (const m of SYL) {
           const list: any[] = r.att[m.n] || [];
-          out.push([r.u.email, r.u.full_name, r.u.branch, r.u.role, String(m.n), m.title,
+          out.push([r.u.email, r.u.full_name, r.u.branch, roleLabel(r.u.role), String(m.n), m.title,
             mins(r.time[m.n] || 0), mins(list.reduce((t, a) => t + (a.seconds || 0), 0)), String(list.length), list.map((a) => a.score_pct + '%').join(' '),
             list.length ? Math.max(...list.map((a) => a.score_pct)) + '%' : '', list.some((a) => a.passed) ? 'Yes' : 'No',
             r.done[m.n] ? new Date(r.done[m.n]).toLocaleDateString() : '']);
         }
         for (const r of rows) for (const a of r.final) {
-          out.push([r.u.email, r.u.full_name, r.u.branch, r.u.role, 'Final', 'Final exam', '', mins(a.seconds || 0), '', a.score_pct + '%', '', a.passed ? 'Yes' : 'No', new Date(a.created_at).toLocaleDateString()]);
+          out.push([r.u.email, r.u.full_name, r.u.branch, roleLabel(r.u.role), 'Final', 'Final exam', '', mins(a.seconds || 0), '', a.score_pct + '%', '', a.passed ? 'Yes' : 'No', new Date(a.created_at).toLocaleDateString()]);
         }
         // A leading =, +, -, @, tab, or return makes a spreadsheet run the cell as a formula.
         const cell = (c: unknown) => { const t = String(c ?? ''); return `"${(/^[=+\-@\t\r]/.test(t) ? "'" + t : t).replace(/"/g, '""')}"`; };

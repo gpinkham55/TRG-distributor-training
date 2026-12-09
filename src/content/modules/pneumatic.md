@@ -6,6 +6,10 @@ minutes: 180
 signoff: false
 status: published
 summary: The plant air system, air hose and tubing materials and sizes, push-to-connect and compression fittings, quick coupler interchange types, DOT air brake parts, and compressed air safety.
+version: "1.0"
+last_reviewed: "2026-11-10"
+owner: Training Administrator
+review_cycle_months: 12
 ---
 
 Compressed air runs equipment like tools, cylinders, valves, controls, and truck brakes. Pneumatic systems run at lower pressure than hydraulics and use their own hose, tubing, fittings, and couplers. The wrong part leaks or blows apart. This module covers the plant air system, air hose and tubing, tube fittings, quick couplers, air brake parts, and compressed air safety.

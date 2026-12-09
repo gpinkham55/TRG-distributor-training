@@ -6,6 +6,10 @@ minutes: 165
 signoff: false
 status: published
 summary: How a rubber, hose, and gasket distributor works, who buys from us and how they pay, the standards and materials we work with, how an order moves from request to invoice, and how a sale moves through P21.
+version: "1.0"
+last_reviewed: "2026-11-11"
+owner: Training Administrator
+review_cycle_months: 12
 ---
 
 A rubber, hose, and gasket distributor stocks parts close to the customer, builds assemblies and cuts gaskets to order, and answers technical questions. This module covers how the business works, who buys from us, the standards and materials we work with, how an order moves from request to invoice, and how a sale moves through Prophet 21 (P21).

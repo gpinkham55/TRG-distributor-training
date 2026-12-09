@@ -6,6 +6,10 @@ minutes: 210
 signoff: false
 status: published
 summary: How a hose is built, the STAMPED method, reading a failed hose, sizes and dash sizes, pressure, vacuum, temperature, and steam ratings, chemical compatibility, the standards behind hose, and recording a hose spec in P21.
+version: "1.0"
+last_reviewed: "2026-11-10"
+owner: Training Administrator
+review_cycle_months: 12
 ---
 
 Every hose you sell moves something: water, air, steam, oil, chemicals, grain, slurry. The wrong hose leaks, bursts, collapses, or dissolves, and the person standing next to it gets hurt. This module teaches how a hose is built, the STAMPED questions that pick the right one, and the ratings that tell you what it can take. Modules 5, 7, and 8 build on it for industrial, hydraulic, and pneumatic hose.

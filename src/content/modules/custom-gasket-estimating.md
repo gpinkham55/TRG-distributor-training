@@ -3,9 +3,13 @@ number: 12
 title: Custom Gasket Fabrication and Estimating
 week: 3
 minutes: 240
-signoff: false
+signoff: true
 status: published
 summary: Waterjet, die, and hand cutting, job intake, material yield and nesting, scrap and remnants, cutting time, the house pricing formula with placeholder values, and quoting and selling cut gaskets as kits in P21.
+version: "1.0"
+last_reviewed: "2026-11-10"
+owner: Training Administrator
+review_cycle_months: 12
 ---
 
 Many branches cut custom gaskets from sheet on a waterjet or with a steel rule die. This module covers how custom gaskets are made, how to take in a job, how to figure the material and time it takes, and how to price it with the house formula. A pricing mistake on a cut gasket shows up on every piece in the order. All rates, costs, and markups here are placeholder values for teaching; your Manager gives you your branch's figures.

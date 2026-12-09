@@ -395,6 +395,146 @@ begin
     order by aa.correct, q.id;
 end $$;
 
+-- ---------- TRG University 2.0: learner profile ----------
+-- branch is the employee's location. The supervisor comes from assignments.
+alter table profiles add column if not exists hire_date date;
+alter table profiles add column if not exists department text not null default '';
+alter table profiles add column if not exists position text not null default '';
+
+-- Staff set a trainee's profile details. Trainees can still change only their name.
+create or replace function set_profile_details(p_user uuid, p_hire_date date,
+  p_department text, p_position text, p_branch text) returns void
+language plpgsql security definer set search_path = public as $$
+begin
+  if not is_staff() then raise exception 'Staff only'; end if;
+  update profiles
+     set hire_date = p_hire_date,
+         department = coalesce(p_department, ''),
+         position = coalesce(p_position, ''),
+         branch = coalesce(p_branch, '')
+   where id = p_user;
+end $$;
+
+-- ---------- TRG University 2.0: competencies ----------
+-- 18 competencies in 6 groups. Dashboards show the group scores first.
+create table if not exists competency_groups (
+  code text primary key,
+  title text not null,
+  sort int not null
+);
+insert into competency_groups (code, title, sort) values
+  ('HOSE', 'Hose and Fittings', 1),
+  ('SEAL', 'Gaskets and Sealing', 2),
+  ('MATF', 'Materials and Failure Analysis', 3),
+  ('SALE', 'Orders, Pricing, and Returns', 4),
+  ('SUPP', 'Purchasing, Inventory, and Economics', 5),
+  ('PROF', 'Professional Skills', 6)
+on conflict (code) do update set title = excluded.title, sort = excluded.sort;
+
+create table if not exists competencies (
+  code text primary key,             -- T1 to T11, C1 to C6, P1 to P3
+  group_code text not null references competency_groups,
+  area text not null check (area in ('technical', 'commercial', 'professional')),
+  title text not null,
+  standard text not null,            -- the Proficient standard
+  sort int not null
+);
+insert into competencies (code, group_code, area, title, standard, sort) values
+  ('T1', 'HOSE', 'technical', 'Hose fundamentals', 'Uses STAMPED to collect a complete hose spec. Reads size, pressure, vacuum, temperature, and chemical ratings from a layline and a catalog page.', 1),
+  ('T2', 'HOSE', 'technical', 'Industrial hose and couplings', 'Identifies the hose family and coupling style for a suction, discharge, steam, or transfer application and states the attachment method.', 2),
+  ('T3', 'HOSE', 'technical', 'Hydraulic hose and fittings', 'Identifies a hydraulic thread with calipers and gauges, picks a hose by pressure and impulse, and states the hydraulic safety rules.', 3),
+  ('T4', 'HOSE', 'technical', 'Pneumatic and air brake', 'Picks air hose, tubing, and fittings for a plant air need, matches a quick coupler interchange, and identifies DOT air brake parts.', 4),
+  ('T5', 'HOSE', 'technical', 'Hose assembly and testing', 'Writes a complete assembly spec, checks a crimp against the spec, and knows when an assembly needs a hydrostatic test and tag.', 5),
+  ('T6', 'SEAL', 'technical', 'Elastomers and sheet materials', 'Picks a sheet compound by chemical, temperature, and durometer, and reads an ASTM D2000 or F104 callout.', 6),
+  ('T7', 'SEAL', 'technical', 'Gaskets and flanges', 'Identifies flange face and class, sizes a Class 150 or 300 gasket, picks a gasket material with the PxT chart, and lists the installation steps.', 7),
+  ('T8', 'SEAL', 'technical', 'Gasket fabrication', 'Takes a job from print to cut part: method, material yield and nesting, remnant use, and a check against the print.', 8),
+  ('T9', 'SEAL', 'technical', 'Sealing and specialty products', 'Collects the data needed to quote an expansion joint, belt, O-ring, packing, or mechanical seal.', 9),
+  ('T10', 'MATF', 'technical', 'Industrial plastics', 'Picks a plastic by wear, chemical, and machining needs.', 10),
+  ('T11', 'MATF', 'technical', 'Failure analysis', 'Reads a failed hose, gasket, or seal, names the likely failure mode, asks the diagnostic questions, and decides when to escalate.', 11),
+  ('C1', 'SALE', 'commercial', 'Order entry and quoting', 'Enters a clean order or quote in P21 with the correct item, unit, disposition, ship-to, and kit structure on the first try.', 12),
+  ('C2', 'SALE', 'commercial', 'Pricing and margin', 'Checks price in Sales Pricing Inquiry, calculates margin and markup correctly, and prices a fabricated part with the house formula.', 13),
+  ('C3', 'SUPP', 'commercial', 'Purchasing and receiving', 'Creates a PO, sets a realistic promise date, handles a special order or direct ship, and completes receiving with a three-way match.', 14),
+  ('C4', 'SUPP', 'commercial', 'Inventory control', 'Performs a cycle count, explains a variance before adjusting it, and sets min and max for a stocked item.', 15),
+  ('C5', 'SALE', 'commercial', 'Returns and credits', 'Enters an RMA from a previous sale, applies policy and restocking fees, and starts a vendor return or warranty claim.', 16),
+  ('C6', 'SUPP', 'commercial', 'Distributor economics', 'Explains how the branch makes money: gross margin, inventory turns, dead stock, working capital, and the cost of an error.', 17),
+  ('P1', 'PROF', 'professional', 'Customer communication', 'Gathers the facts, confirms the order back to the customer, writes a clear quote or delay message, and handles a complaint without blame.', 18),
+  ('P2', 'PROF', 'professional', 'Records and documentation', 'Keeps customer, contact, ship-to, and item records accurate in P21 and knows which records belong to the Manager or accounting.', 19),
+  ('P3', 'PROF', 'professional', 'Safety', 'Wears safety glasses when cutting or operating equipment, follows branch rules, and states the pressure and crimp hazards for hydraulic and air work.', 20)
+on conflict (code) do update set group_code = excluded.group_code, area = excluded.area,
+  title = excluded.title, standard = excluded.standard, sort = excluded.sort;
+
+-- Each module counts toward one primary competency (weight 1) and up to three
+-- secondary ones (weight 0.5).
+create table if not exists module_competencies (
+  module_id int not null references modules on delete cascade,
+  competency_code text not null references competencies on delete cascade,
+  weight numeric not null check (weight > 0),
+  primary key (module_id, competency_code)
+);
+delete from module_competencies where module_id between 1 and 16;
+insert into module_competencies (module_id, competency_code, weight) values
+  (1, 'C6', 1), (1, 'C1', 0.5), (1, 'P1', 0.5),
+  (2, 'P2', 1), (2, 'C1', 0.5), (2, 'C2', 0.5),
+  (3, 'P2', 1), (3, 'C1', 0.5),
+  (4, 'T1', 1), (4, 'T11', 0.5), (4, 'P2', 0.5),
+  (5, 'T2', 1), (5, 'T1', 0.5), (5, 'P3', 0.5),
+  (6, 'C1', 1), (6, 'C2', 0.5), (6, 'P1', 0.5),
+  (7, 'T3', 1), (7, 'T11', 0.5), (7, 'P3', 0.5),
+  (8, 'T4', 1), (8, 'P3', 0.5),
+  (9, 'T5', 1), (9, 'C1', 0.5), (9, 'P3', 0.5),
+  (10, 'T6', 1), (10, 'T7', 0.5), (10, 'C2', 0.5),
+  (11, 'T7', 1), (11, 'T11', 0.5), (11, 'C1', 0.5),
+  (12, 'T8', 1), (12, 'C2', 0.5), (12, 'P3', 0.5),
+  (13, 'C3', 1), (13, 'C4', 0.5), (13, 'P1', 0.5),
+  (14, 'C4', 1), (14, 'C6', 0.5),
+  (15, 'C5', 1), (15, 'P1', 0.5), (15, 'T11', 0.5),
+  (16, 'T9', 1), (16, 'C1', 0.5);
+
+-- Questions can carry their own competency. Untagged questions count toward the
+-- module's competencies.
+alter table questions add column if not exists competency_code text references competencies;
+
+-- Competency scores for one user. Phase 1: the best graded score on each module
+-- quiz, weighted by module_competencies. Simulations and retention reviews join
+-- the score in Phase 2. A competency with no graded quiz returns a null score.
+create or replace function competency_scores(p_user uuid)
+returns table (code text, group_code text, title text, score numeric, rating text)
+language plpgsql stable security definer set search_path = public as $$
+begin
+  if p_user is distinct from auth.uid() and not is_staff() then
+    raise exception 'Not allowed';
+  end if;
+  return query
+    with best as (
+      select q.module_id, max(a.score_pct) as pct
+      from quiz_attempts a join quizzes q on q.id = a.quiz_id
+      where a.user_id = p_user and q.kind = 'module' and a.submitted_at is not null
+      group by q.module_id
+    ), s as (
+      select mc.competency_code,
+             round(sum(b.pct * mc.weight) / nullif(sum(mc.weight), 0), 1) as sc
+      from module_competencies mc join best b on b.module_id = mc.module_id
+      group by mc.competency_code
+    )
+    select c.code, c.group_code, c.title, s.sc,
+           case when s.sc is null then 'Not yet trained'
+                when s.sc >= 90 then 'Expert'
+                when s.sc >= 80 then 'Proficient'
+                when s.sc >= 70 then 'Developing'
+                else 'Needs Improvement' end
+    from competencies c left join s on s.competency_code = c.code
+    order by c.sort;
+end $$;
+
+-- ---------- Practical sign-offs (Phase 1) ----------
+insert into skills (module_id, title)
+select v.module_id, v.title from (values
+  (7, 'Identify a hydraulic thread with calipers and thread gauges'),
+  (9, 'Crimp a hose assembly and check it against the assembly spec'),
+  (12, 'Cut a gasket to print and check it against the print')
+) as v(module_id, title)
+where not exists (select 1 from skills s where s.module_id = v.module_id and s.title = v.title);
+
 -- ---------- Row-level security ----------
 alter table profiles enable row level security;
 alter table modules enable row level security;
@@ -410,6 +550,9 @@ alter table skills enable row level security;
 alter table skill_signoffs enable row level security;
 alter table assignments enable row level security;
 alter table module_time enable row level security;
+alter table competency_groups enable row level security;
+alter table competencies enable row level security;
+alter table module_competencies enable row level security;
 
 drop policy if exists "own profile or staff" on profiles;
 create policy "own profile or staff" on profiles for select using (id = auth.uid() or is_staff());
@@ -425,6 +568,12 @@ create policy "read quizzes" on quizzes for select using (true);
 -- questions and attempt_questions: no policies on purpose. The browser gets
 -- questions only from start_attempt, which returns the drawn set.
 drop policy if exists "read questions" on questions;
+drop policy if exists "read competency groups" on competency_groups;
+create policy "read competency groups" on competency_groups for select using (true);
+drop policy if exists "read competencies" on competencies;
+create policy "read competencies" on competencies for select using (true);
+drop policy if exists "read module competencies" on module_competencies;
+create policy "read module competencies" on module_competencies for select using (true);
 drop policy if exists "read skills" on skills;
 create policy "read skills" on skills for select using (true);
 -- question_keys: no policies on purpose.
@@ -463,8 +612,10 @@ create policy "read assignments" on assignments for select
 grant usage on schema public to anon, authenticated;
 revoke all on profiles, admin_emails, modules, module_progress, bookmarks, quizzes,
   questions, question_keys, quiz_attempts, attempt_questions, attempt_answers,
-  skills, skill_signoffs, assignments, module_time from anon, authenticated;
-grant select on modules, quizzes, skills to anon, authenticated;
+  skills, skill_signoffs, assignments, module_time,
+  competency_groups, competencies, module_competencies from anon, authenticated;
+grant select on modules, quizzes, skills,
+  competency_groups, competencies, module_competencies to anon, authenticated;
 grant select on profiles, module_progress, quiz_attempts, attempt_answers,
   assignments, module_time to authenticated;
 grant update (full_name) on profiles to authenticated;
@@ -484,6 +635,10 @@ revoke execute on function admin_attempt_answers(bigint) from public, anon;
 grant execute on function admin_attempt_answers(bigint) to authenticated;
 revoke execute on function admin_users() from public, anon;
 grant execute on function admin_users() to authenticated;
+revoke execute on function set_profile_details(uuid, date, text, text, text) from public, anon;
+grant execute on function set_profile_details(uuid, date, text, text, text) to authenticated;
+revoke execute on function competency_scores(uuid) from public, anon;
+grant execute on function competency_scores(uuid) to authenticated;
 -- The sign-up trigger is never called through the API; role checks are for signed-in users.
 revoke execute on function handle_new_user() from public, anon, authenticated;
 revoke execute on function is_admin() from public, anon;

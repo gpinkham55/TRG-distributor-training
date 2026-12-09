@@ -6,6 +6,10 @@ minutes: 180
 signoff: false
 status: published
 summary: Flange faces, materials, and pressure classes, Class 150 and 300 gasket dimensions, spiral wound gaskets, installation and bolt tightening, leak troubleshooting, and quoting flange gaskets in P21.
+version: "1.0"
+last_reviewed: "2026-11-10"
+owner: Training Administrator
+review_cycle_months: 12
 ---
 
 Most gaskets a branch sells go between two pipe flanges. To quote one, you need the flange face, size, and pressure class. To help a customer stop a leak, you need to know how the gasket was installed. A gasket cut to the wrong class won't fit the bolts. A ring gasket on a cast iron flat face flange can crack the flange when the bolts are tightened. This module covers flange faces and classes, gasket dimensions, spiral wound gaskets, installation and bolt torque, and leak troubleshooting.

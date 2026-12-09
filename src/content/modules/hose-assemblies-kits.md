@@ -3,9 +3,13 @@ number: 9
 title: Hose Assemblies as Kits
 week: 3
 minutes: 240
-signoff: false
+signoff: true
 status: published
 summary: The assembly spec, cut length, the build and crimp check, hydrostatic testing and tagging, entering assemblies as kits in P21, and cut-to-length hose and remnants.
+version: "1.0"
+last_reviewed: "2026-11-10"
+owner: Training Administrator
+review_cycle_months: 12
 ---
 
 A hose assembly is bulk hose cut to length with a fitting on each end. It is the product a branch builds most often. Every step depends on the step before it. This module covers the spec, the build, the crimp chart, testing and tagging, assemblies as kits in P21, and cut-to-length hose.

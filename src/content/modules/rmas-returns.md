@@ -6,6 +6,10 @@ minutes: 150
 signoff: false
 status: published
 summary: Return reasons and policy, entering an RMA in P21 from previous sales, credit, replacement, and restocking fees, receiving and inspecting returns, and vendor returns and warranty claims.
+version: "1.0"
+last_reviewed: "2026-11-11"
+owner: Training Administrator
+review_cycle_months: 12
 ---
 Customers return parts for many reasons: wrong part, ordered too many, damaged in shipping, or failed in service. A return handled by the steps keeps the customer and gets the branch its money back from the vendor or the carrier. A return handled loosely puts damaged parts back on the shelf and gives away credit. This module covers return reasons and policy, entering an RMA in P21, credit or replacement, receiving and restocking returns, and vendor returns and warranty claims.
 

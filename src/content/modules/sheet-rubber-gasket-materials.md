@@ -6,6 +6,10 @@ minutes: 180
 signoff: false
 status: published
 summary: Elastomer sheet rubber and durometer, ASTM D2000 and F104 callouts, compressed fiber sheet and the P×T chart, PTFE, ePTFE, and flexible graphite, choosing a gasket material, and selling and storing sheet.
+version: "1.0"
+last_reviewed: "2026-11-10"
+owner: Training Administrator
+review_cycle_months: 12
 ---
 
 Gaskets, pads, and seals are cut from sheet and roll materials. The material decides what the gasket can seal: which media, how hot, and how much pressure. This module covers elastomer sheet rubber, compressed fiber sheet, PTFE, ePTFE, and flexible graphite, the specs that describe them, and how to pick one.
