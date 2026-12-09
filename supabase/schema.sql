@@ -604,6 +604,108 @@ begin
   end if;
 end $$;
 
+-- ---------- Certifications ----------
+-- Level 1 Foundations: pass every module quiz, a quiz average at or above
+-- min_quiz_avg, pass the final exam at or above min_final, every practical
+-- sign-off, then supervisor approval.
+create table if not exists certifications (
+  code text primary key,
+  level int not null,
+  title text not null,
+  min_quiz_avg int not null,
+  min_final int not null
+);
+insert into certifications (code, level, title, min_quiz_avg, min_final) values
+  ('FOUNDATIONS', 1, 'TRG Foundations', 85, 85)
+on conflict (code) do update set level = excluded.level, title = excluded.title,
+  min_quiz_avg = excluded.min_quiz_avg, min_final = excluded.min_final;
+
+create table if not exists user_certifications (
+  user_id uuid not null references auth.users on delete cascade,
+  cert_code text not null references certifications,
+  approved_by uuid not null references auth.users,
+  approved_at timestamptz not null default now(),
+  quiz_avg numeric not null,
+  final_pct int not null,
+  primary key (user_id, cert_code)
+);
+
+-- Foundations status for a set of users. Internal.
+create or replace function foundations_status_for(p_users uuid[])
+returns table (user_id uuid, modules_total int, modules_passed int, quiz_avg numeric,
+               final_best int, signoffs_total int, signoffs_done int, ready boolean,
+               approved_at timestamptz, approved_by text)
+language sql stable security definer set search_path = public as $$
+  with c as (select * from certifications where code = 'FOUNDATIONS'),
+  mq as (select id, module_id from quizzes where kind = 'module'),
+  best as (
+    select a.user_id, a.quiz_id, max(a.score_pct) as pct, bool_or(a.passed) as passed
+    from quiz_attempts a
+    where a.user_id = any(p_users) and a.submitted_at is not null
+    group by a.user_id, a.quiz_id
+  ),
+  per as (
+    select u.id as uid,
+      (select count(*) from mq)::int as mt,
+      (select count(*) from best b join mq on mq.id = b.quiz_id where b.user_id = u.id and b.passed)::int as mp,
+      (select round(avg(b.pct), 1) from best b join mq on mq.id = b.quiz_id where b.user_id = u.id) as qa,
+      (select max(b.pct) from best b join quizzes q on q.id = b.quiz_id where b.user_id = u.id and q.kind = 'final' and b.passed) as fb,
+      (select count(*) from skills)::int as st,
+      (select count(*) from skill_signoffs s where s.user_id = u.id)::int as sd
+    from unnest(p_users) as u(id)
+  )
+  select per.uid, per.mt, per.mp, per.qa, per.fb, per.st, per.sd,
+         per.mt > 0 and per.mp = per.mt and coalesce(per.qa, 0) >= c.min_quiz_avg
+           and coalesce(per.fb, 0) >= c.min_final and per.sd >= per.st,
+         uc.approved_at, coalesce(nullif(ap.full_name, ''), au.email::text)
+  from per cross join c
+  left join user_certifications uc on uc.user_id = per.uid and uc.cert_code = c.code
+  left join profiles ap on ap.id = uc.approved_by
+  left join auth.users au on au.id = uc.approved_by;
+$$;
+
+-- One user's Foundations status: the user, or staff.
+create or replace function foundations_status(p_user uuid)
+returns table (user_id uuid, full_name text, modules_total int, modules_passed int, quiz_avg numeric,
+               final_best int, signoffs_total int, signoffs_done int, ready boolean,
+               approved_at timestamptz, approved_by text)
+language plpgsql stable security definer set search_path = public as $$
+begin
+  if p_user is distinct from auth.uid() and not is_staff() then
+    raise exception 'Not allowed';
+  end if;
+  return query
+    select f.user_id, coalesce(nullif(p.full_name, ''), u.email::text), f.modules_total, f.modules_passed,
+           f.quiz_avg, f.final_best, f.signoffs_total, f.signoffs_done, f.ready, f.approved_at, f.approved_by
+    from foundations_status_for(array[p_user]) f
+    join profiles p on p.id = f.user_id join auth.users u on u.id = f.user_id;
+end $$;
+
+create or replace function team_foundations_status()
+returns table (user_id uuid, modules_total int, modules_passed int, quiz_avg numeric,
+               final_best int, signoffs_total int, signoffs_done int, ready boolean,
+               approved_at timestamptz, approved_by text)
+language plpgsql stable security definer set search_path = public as $$
+begin
+  if not is_staff() then raise exception 'Staff only'; end if;
+  return query select * from foundations_status_for(array(select team_ids()));
+end $$;
+
+-- A supervisor approves Foundations for a trainee on their team once every
+-- requirement is met. The approval keeps the scores it was given on.
+create or replace function approve_foundations(p_user uuid) returns void
+language plpgsql security definer set search_path = public as $$
+declare s record;
+begin
+  if not is_staff() then raise exception 'Staff only'; end if;
+  if p_user not in (select team_ids()) then raise exception 'This trainee is not on your team'; end if;
+  select * into s from foundations_status_for(array[p_user]);
+  if s.approved_at is not null then raise exception 'Already approved'; end if;
+  if not s.ready then raise exception 'Not every requirement is met yet'; end if;
+  insert into user_certifications (user_id, cert_code, approved_by, quiz_avg, final_pct)
+  values (p_user, 'FOUNDATIONS', auth.uid(), s.quiz_avg, s.final_best);
+end $$;
+
 -- ---------- Practical sign-offs (Phase 1) ----------
 insert into skills (module_id, title)
 select v.module_id, v.title from (values
@@ -631,6 +733,8 @@ alter table module_time enable row level security;
 alter table competency_groups enable row level security;
 alter table competencies enable row level security;
 alter table module_competencies enable row level security;
+alter table certifications enable row level security;
+alter table user_certifications enable row level security;
 
 drop policy if exists "own profile or staff" on profiles;
 create policy "own profile or staff" on profiles for select using (id = auth.uid() or is_staff());
@@ -652,6 +756,11 @@ drop policy if exists "read competencies" on competencies;
 create policy "read competencies" on competencies for select using (true);
 drop policy if exists "read module competencies" on module_competencies;
 create policy "read module competencies" on module_competencies for select using (true);
+drop policy if exists "read certifications" on certifications;
+create policy "read certifications" on certifications for select using (true);
+-- user_certifications is written only by approve_foundations.
+drop policy if exists "read own certifications" on user_certifications;
+create policy "read own certifications" on user_certifications for select using (user_id = auth.uid() or is_staff());
 drop policy if exists "read skills" on skills;
 create policy "read skills" on skills for select using (true);
 -- question_keys: no policies on purpose.
@@ -691,9 +800,11 @@ grant usage on schema public to anon, authenticated;
 revoke all on profiles, admin_emails, modules, module_progress, bookmarks, quizzes,
   questions, question_keys, quiz_attempts, attempt_questions, attempt_answers,
   skills, skill_signoffs, assignments, module_time,
-  competency_groups, competencies, module_competencies from anon, authenticated;
+  competency_groups, competencies, module_competencies,
+  certifications, user_certifications from anon, authenticated;
 grant select on modules, quizzes, skills,
-  competency_groups, competencies, module_competencies to anon, authenticated;
+  competency_groups, competencies, module_competencies, certifications to anon, authenticated;
+grant select on user_certifications to authenticated;
 grant select on profiles, module_progress, quiz_attempts, attempt_answers,
   assignments, module_time to authenticated;
 grant update (full_name) on profiles to authenticated;
@@ -727,6 +838,13 @@ revoke execute on function staff_list() from public, anon;
 grant execute on function staff_list() to authenticated;
 revoke execute on function assign_supervisor(uuid, uuid) from public, anon;
 grant execute on function assign_supervisor(uuid, uuid) to authenticated;
+revoke execute on function foundations_status_for(uuid[]) from public, anon, authenticated;
+revoke execute on function foundations_status(uuid) from public, anon;
+grant execute on function foundations_status(uuid) to authenticated;
+revoke execute on function team_foundations_status() from public, anon;
+grant execute on function team_foundations_status() to authenticated;
+revoke execute on function approve_foundations(uuid) from public, anon;
+grant execute on function approve_foundations(uuid) to authenticated;
 -- The sign-up trigger is never called through the API; role checks are for signed-in users.
 revoke execute on function handle_new_user() from public, anon, authenticated;
 revoke execute on function is_admin() from public, anon;

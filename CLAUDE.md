@@ -42,6 +42,7 @@ Four-week training course for Montgomery Rubber & Gasket (MR&G) employees (indus
 - Practical sign-offs in Phase 1: Modules 7 (thread ID), 9 (crimp check), and 12 (cut to print), seeded in `skills`. Safety is scored like the other competencies, with no separate gate.
 - Database roles stay trainee, instructor, admin. The site shows instructor as Supervisor and admin as Training Administrator.
 - Supervisor Dashboard (`/team`): staff only. Admins see every trainee and assign supervisors; a supervisor sees trainees assigned in `assignments`. Shows 6 group scores, an At-risk flag (7 days idle, or out of tries on a quiz, or a failed final try), the 18 competencies, profile fields, and the sign-off button. Data comes from `team_members()` and `team_competency_scores()`.
+- Foundations certificate: every module quiz passed, module quiz average at or above `certifications.min_quiz_avg` (85), final exam at or above `min_final` (85), every practical sign-off, then supervisor approval with `approve_foundations()` (team members only, once). Status from `foundations_status()` and `team_foundations_status()`. Printable page at `/certificate` (`?u=<id>` for staff).
 
 ## Database
 - `supabase/schema.sql` is re-runnable. Run it in the Supabase SQL Editor after any change.

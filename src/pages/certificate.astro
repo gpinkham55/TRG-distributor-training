@@ -1,0 +1,80 @@
+---
+import Base from '../layouts/Base.astro';
+import { u } from '../lib/url';
+---
+<Base title="Foundations Certificate" current="progress">
+  <div class="prose">
+    <p id="c-msg" class="msg no-print" data-signin={u('signin')}>Loading…</p>
+    <div id="c-pending" class="hidden">
+      <h1>Foundations Certificate</h1>
+      <p id="c-who"></p>
+      <div id="c-reqs"></div>
+      <p>Your supervisor approves the certificate after every other requirement is met.</p>
+    </div>
+    <div id="c-cert" class="cert hidden">
+      <p class="cert-org">TRG University</p>
+      <p class="cert-level">Level 1 Certification</p>
+      <h1 class="cert-title">TRG Foundations</h1>
+      <p class="cert-line">This certifies that</p>
+      <p class="cert-name" id="c-name"></p>
+      <p class="cert-line">completed the TRG Foundations course for Montgomery Rubber &amp; Gasket: every module quiz passed, the final exam passed, the practical sign-offs completed, and supervisor approval given.</p>
+      <dl class="cert-facts">
+        <div><dt>Module quiz average</dt><dd id="c-avg"></dd></div>
+        <div><dt>Final exam</dt><dd id="c-final"></dd></div>
+        <div><dt>Approved</dt><dd id="c-date"></dd></div>
+        <div><dt>Supervisor</dt><dd id="c-by"></dd></div>
+      </dl>
+    </div>
+    <p id="c-print" class="hidden no-print"><button class="btn" type="button" onclick="window.print()">Print certificate</button></p>
+  </div>
+  <style is:global>
+    .cert{border:6px double var(--green);padding:40px 32px;text-align:center;margin:12px 0;background:var(--bg)}
+    .cert-org{font:700 1rem var(--sans);letter-spacing:.18em;text-transform:uppercase;color:var(--muted);margin:0}
+    .cert-level{font:600 .9rem var(--sans);color:var(--muted);margin:.2rem 0 1rem}
+    .cert-title{margin:.2rem 0 1.2rem;border:0!important}
+    .cert-line{max-width:560px;margin:.6rem auto}
+    .cert-name{font:700 2rem var(--display, var(--sans));margin:.4rem 0;border-bottom:1px solid var(--line);display:inline-block;padding:0 24px .2rem}
+    .cert-facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px;margin:28px 0 0;font-family:var(--sans)}
+    .cert-facts dt{font-size:.78rem;text-transform:uppercase;letter-spacing:.08em;color:var(--muted)}
+    .cert-facts dd{margin:.2rem 0 0;font-weight:600}
+    @media print{
+      .top,.foot,.no-print{display:none!important}
+      .cert{border-color:#2B7539;margin:0}
+      body{background:#fff}
+    }
+  </style>
+  <script>
+    import { supabase } from '../lib/supabase';
+    import { foundationsChecklist } from '../lib/competency';
+    const msg = document.getElementById('c-msg')!;
+    const fail = (t: string) => { msg.textContent = t; msg.className = 'msg err no-print'; };
+    const set = (id: string, t: string) => { document.getElementById(id)!.textContent = t; };
+    (async () => {
+      if (!supabase) return fail('The site is not connected to the database.');
+      const { data: s } = await supabase.auth.getSession();
+      if (!s.session) { msg.innerHTML = `Sign in to see your certificate. <a href="${msg.dataset.signin}">Sign in</a>`; return; }
+      const who = new URLSearchParams(location.search).get('u') || s.session.user.id;
+      const [{ data, error }, def] = await Promise.all([
+        supabase.rpc('foundations_status', { p_user: who }),
+        supabase.from('certifications').select('min_quiz_avg, min_final').eq('code', 'FOUNDATIONS').maybeSingle(),
+      ]);
+      if (error) return fail(error.message.includes('Not allowed') ? 'You can see only your own certificate.' : error.message);
+      const f = data?.[0];
+      if (!f) return fail('No record found.');
+      msg.classList.add('hidden');
+      if (!f.approved_at) {
+        set('c-who', `${f.full_name}: requirements for the Foundations certificate.`);
+        document.getElementById('c-reqs')!.innerHTML = foundationsChecklist(f, def.data?.min_quiz_avg ?? 85, def.data?.min_final ?? 85);
+        document.getElementById('c-pending')!.classList.remove('hidden');
+        return;
+      }
+      set('c-name', f.full_name);
+      set('c-avg', `${f.quiz_avg}%`);
+      set('c-final', `${f.final_best}%`);
+      set('c-date', new Date(f.approved_at).toLocaleDateString([], { dateStyle: 'long' }));
+      set('c-by', f.approved_by || '');
+      document.getElementById('c-cert')!.classList.remove('hidden');
+      document.getElementById('c-print')!.classList.remove('hidden');
+    })();
+  </script>
+</Base>

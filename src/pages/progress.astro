@@ -23,6 +23,9 @@ import { u } from '../lib/url';
         <thead><tr><th>Group</th><th>Score</th><th>Competencies</th></tr></thead>
         <tbody id="comp"></tbody>
       </table></div>
+      <h2>Foundations certificate</h2>
+      <div id="cert"></div>
+      <p><a href={u('certificate/')}>Open the certificate page</a></p>
       <h2>Practical sign-offs</h2>
       <p>Your supervisor watches you do each task and signs it off.</p>
       <ul id="signs"></ul>
@@ -30,7 +33,7 @@ import { u } from '../lib/url';
   </div>
   <script>
     import { supabase } from '../lib/supabase';
-    import { groupScores, badge, type Group } from '../lib/competency';
+    import { groupScores, badge, foundationsChecklist, type Group } from '../lib/competency';
     const esc = (s: unknown) => String(s ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]!));
     (async () => {
       if (!supabase) return;
@@ -67,12 +70,15 @@ import { u } from '../lib/url';
         }
       }
       // Competency scores by group, then sign-offs.
-      const [sc, gr, sk, so] = await Promise.all([
+      const [sc, gr, sk, so, fs, cd] = await Promise.all([
         supabase.rpc('competency_scores', { p_user: user.id }),
         supabase.from('competency_groups').select('code, title, sort').order('sort'),
         supabase.from('skills').select('id, module_id, title').order('module_id'),
         supabase.from('skill_signoffs').select('skill_id, signed_at').eq('user_id', user.id),
+        supabase.rpc('foundations_status', { p_user: user.id }),
+        supabase.from('certifications').select('min_quiz_avg, min_final').eq('code', 'FOUNDATIONS').maybeSingle(),
       ]);
+      if (fs.data?.[0]) document.getElementById('cert')!.innerHTML = foundationsChecklist(fs.data[0], cd.data?.min_quiz_avg ?? 85, cd.data?.min_final ?? 85);
       const G = (gr.data || []) as Group[];
       const S = (sc.data || []) as any[];
       const gs = groupScores(S, G);

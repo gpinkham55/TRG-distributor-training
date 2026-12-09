@@ -6,7 +6,7 @@ import { u } from '../lib/url';
 <Base title="Supervisor Dashboard" current="team">
   <div class="prose wide">
     <h1>Supervisor Dashboard</h1>
-    <p id="t-msg" class="msg" data-signin={u('signin')}>Loading…</p>
+    <p id="t-msg" class="msg" data-signin={u('signin')} data-cert={u('certificate/')}>Loading…</p>
     <div id="t-in" class="hidden">
       <p>Supervisors see their assigned trainees. Training Administrators see every trainee. Group scores average the competencies a trainee has been tested on so far. A trainee is flagged <b>At risk</b> after <span id="t-days"></span> days with no activity, or after using every try on a quiz without passing. Select a trainee for competency detail, profile details, and sign-offs.</p>
       <p id="t-counts"></p>
@@ -22,6 +22,8 @@ import { u } from '../lib/url';
           <thead><tr><th>Group</th><th>Code</th><th>Competency</th><th>Score</th><th>Proficient standard</th></tr></thead>
           <tbody id="d-comp"></tbody>
         </table></div>
+        <h3>Foundations certificate</h3>
+        <div id="d-cert"></div>
         <h3>Practical sign-offs</h3>
         <p>Watch the trainee do the task without help, against the standard in the module. Sign off only when the work is right.</p>
         <div id="d-sign"></div>
@@ -52,7 +54,7 @@ import { u } from '../lib/url';
   </style>
   <script>
     import { supabase } from '../lib/supabase';
-    import { groupScores, badge, type Group } from '../lib/competency';
+    import { groupScores, badge, foundationsChecklist, type Group, type Foundations } from '../lib/competency';
     const IDLE_DAYS = 7;
     const SYL: { n: number; title: string }[] = JSON.parse(document.getElementById('t-syl')!.textContent || '[]');
     const msg = document.getElementById('t-msg')!;
@@ -70,7 +72,7 @@ import { u } from '../lib/url';
       if (me_err) return fail(me_err.message.includes('Staff only') ? 'This page is for supervisors and Training Administrators.' : me_err.message);
       const { data: isAdmin } = await supabase.rpc('is_admin');
 
-      const [scores, groups, comps, quizzes, attempts, progress, times, skills, signoffs, staff] = await Promise.all([
+      const [scores, groups, comps, quizzes, attempts, progress, times, skills, signoffs, staff, cert, certDef] = await Promise.all([
         supabase.rpc('team_competency_scores'),
         supabase.from('competency_groups').select('code, title, sort').order('sort'),
         supabase.from('competencies').select('code, group_code, title, standard, sort').order('sort'),
@@ -81,18 +83,23 @@ import { u } from '../lib/url';
         supabase.from('skills').select('id, module_id, title').order('module_id'),
         supabase.from('skill_signoffs').select('user_id, skill_id, signed_by, signed_at, note'),
         isAdmin ? supabase.rpc('staff_list') : Promise.resolve({ data: [], error: null }),
+        supabase.rpc('team_foundations_status'),
+        supabase.from('certifications').select('code, min_quiz_avg, min_final').eq('code', 'FOUNDATIONS').maybeSingle(),
       ]);
-      const err = [scores, groups, comps, quizzes, attempts, progress, times, skills, signoffs, staff].find((r) => r.error)?.error;
+      const err = [scores, groups, comps, quizzes, attempts, progress, times, skills, signoffs, staff, cert, certDef].find((r) => r.error)?.error;
       if (err) return fail(err.message);
 
       const G = (groups.data || []) as Group[];
       const qById = new Map((quizzes.data || []).map((q: any) => [q.id, q]));
       const staffName = new Map((staff.data || []).map((p: any) => [p.id, p.name]));
-      type Row = { m: any; scores: any[]; done: number; last: string | null; att: Map<number, any[]>; final: any[]; signed: Map<number, any> };
+      type Row = { m: any; scores: any[]; done: number; last: string | null; att: Map<number, any[]>; final: any[]; signed: Map<number, any>; cert?: Foundations };
       const rows: Row[] = (members || []).map((m: any) => ({ m, scores: [], done: 0, last: m.last_sign_in_at, att: new Map(), final: [], signed: new Map() }));
       const byId = new Map(rows.map((r) => [r.m.id, r]));
       const bump = (r: Row, t: string) => { if (!r.last || t > r.last) r.last = t; };
       for (const x of scores.data || []) byId.get(x.user_id)?.scores.push(x);
+      for (const c of cert.data || []) { const r = byId.get(c.user_id); if (r) r.cert = c; }
+      const minAvg = certDef.data?.min_quiz_avg ?? 85, minFinal = certDef.data?.min_final ?? 85;
+      const certCell = (c?: Foundations) => !c ? '' : c.approved_at ? `<span class="badge done">Certified</span>` : c.ready ? '<span class="band band-ok">Ready to approve</span>' : `${[c.modules_total > 0 && c.modules_passed === c.modules_total, (c.quiz_avg ?? 0) >= minAvg, (c.final_best ?? 0) >= minFinal, c.signoffs_done >= c.signoffs_total].filter(Boolean).length} of 4`;
       for (const p of progress.data || []) { const r = byId.get(p.user_id); if (r) r.done++; }
       for (const t of times.data || []) { const r = byId.get(t.user_id); if (r) bump(r, t.last_seen); }
       for (const so of signoffs.data || []) byId.get(so.user_id)?.signed.set(so.skill_id, so);
@@ -118,7 +125,7 @@ import { u } from '../lib/url';
       };
 
       document.getElementById('t-head')!.innerHTML =
-        ['Trainee', 'Branch', 'Supervisor', 'Modules', 'Final', ...G.map((g) => g.title), 'Last active', 'Status'].map((h) => `<th>${esc(h)}</th>`).join('');
+        ['Trainee', 'Branch', 'Supervisor', 'Modules', 'Final', ...G.map((g) => g.title), 'Foundations', 'Last active', 'Status'].map((h) => `<th>${esc(h)}</th>`).join('');
       const body = document.querySelector('#t-sum tbody')!;
       const render = () => {
         let risk = 0;
@@ -130,9 +137,9 @@ import { u } from '../lib/url';
             : f.length ? `<span class="band risk" title="${esc(f.join('; '))}">At risk</span>` : 'On track';
           return `<tr data-i="${i}"><td>${esc(r.m.full_name || r.m.email)}<br><small>${esc(r.m.email)}</small></td>
             <td>${esc(r.m.branch)}</td><td>${esc(r.m.supervisor || '')}</td><td>${r.done} of ${SYL.length}</td>
-            <td>${fb === null ? 'Not taken' : fb + '%'}</td>${G.map((g) => `<td>${badge(gs.get(g.code))}</td>`).join('')}
+            <td>${fb === null ? 'Not taken' : fb + '%'}</td>${G.map((g) => `<td>${badge(gs.get(g.code))}</td>`).join('')}<td>${certCell(r.cert)}</td>
             <td>${esc(day(r.last))}</td><td>${status}</td></tr>`;
-        }).join('') || `<tr><td colspan="${7 + G.length}">No trainees yet.${isAdmin ? '' : ' Ask a Training Administrator to assign trainees to you.'}</td></tr>`;
+        }).join('') || `<tr><td colspan="${8 + G.length}">No trainees yet.${isAdmin ? '' : ' Ask a Training Administrator to assign trainees to you.'}</td></tr>`;
         document.getElementById('t-counts')!.textContent = `${rows.length} trainee${rows.length === 1 ? '' : 's'}, ${risk} at risk.`;
       };
       render();
@@ -149,6 +156,26 @@ import { u } from '../lib/url';
                 : `<textarea data-note="${sk.id}" placeholder="Note (optional): what the trainee did"></textarea><button class="btn" type="button" data-sign="${sk.id}">Sign off</button>`) + '</div>';
         }).join('') || '<p>No sign-off skills are set up.</p>';
       };
+      const certBase = (document.getElementById('t-msg') as HTMLElement).dataset.cert;
+      const showCert = () => {
+        const r = cur!, c = r.cert;
+        const box = document.getElementById('d-cert')!;
+        if (!c) { box.innerHTML = ''; return; }
+        box.innerHTML = foundationsChecklist(c, minAvg, minFinal) +
+          (c.approved_at ? `<p><a class="btn alt" href="${certBase}?u=${encodeURIComponent(r.m.id)}">View certificate</a></p>`
+            : c.ready ? '<p>Every requirement is met. Approve only after you confirm the trainee does the job correctly without help.</p><p><button class="btn" type="button" id="d-approve">Approve Foundations certificate</button></p>'
+            : '');
+      };
+      document.getElementById('d-cert')!.addEventListener('click', async (e) => {
+        const b = (e.target as HTMLElement).closest('#d-approve') as HTMLButtonElement | null;
+        if (!b || !cur) return;
+        b.disabled = true;
+        const { error } = await supabase!.rpc('approve_foundations', { p_user: cur.m.id });
+        if (error) { b.disabled = false; document.getElementById('d-cert')!.insertAdjacentHTML('beforeend', `<p class="msg err">${esc(error.message)}</p>`); return; }
+        const { data } = await supabase!.rpc('foundations_status', { p_user: cur.m.id });
+        if (data?.[0]) cur.cert = data[0];
+        showCert(); render();
+      });
       document.getElementById('d-sign')!.addEventListener('click', async (e) => {
         const b = (e.target as HTMLElement).closest('button[data-sign]') as HTMLButtonElement | null;
         if (!b || !cur) return;
@@ -160,6 +187,8 @@ import { u } from '../lib/url';
         if (error) { b.disabled = false; alertBox(error.message); return; }
         cur.signed.set(id, { ...row, signed_at: new Date().toISOString() });
         showSign();
+        const { data: fs } = await supabase!.rpc('foundations_status', { p_user: cur.m.id });
+        if (fs?.[0]) { cur.cert = fs[0]; showCert(); render(); }
       });
       const alertBox = (t: string) => {
         const box = document.getElementById('d-sign')!;
@@ -209,6 +238,7 @@ import { u } from '../lib/url';
         document.getElementById('d-comp')!.innerHTML = (comps.data || []).map((c: any) =>
           `<tr><td>${esc(gt.get(c.group_code))}</td><td>${esc(c.code)}</td><td>${esc(c.title)}</td><td>${badge(score.get(c.code))}</td><td><small>${esc(c.standard)}</small></td></tr>`).join('');
         showSign();
+        showCert();
         const set = (n: string, val: string) => { (form.elements.namedItem(n) as HTMLInputElement).value = val || ''; };
         set('hire_date', r.m.hire_date); set('department', r.m.department); set('position', r.m.position); set('branch', r.m.branch);
         if (isAdmin) set('supervisor', r.m.supervisor_id);

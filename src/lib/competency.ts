@@ -33,3 +33,19 @@ export function badge(score: number | null | undefined): string {
   const label = score === null || score === undefined ? 'Not yet trained' : `${score}% ${rating(score)}`;
   return `<span class="band ${bandClass(score)}">${label}</span>`;
 }
+
+// Foundations certificate requirements. Pass marks come from the certifications table.
+export type Foundations = {
+  modules_total: number; modules_passed: number; quiz_avg: number | null; final_best: number | null;
+  signoffs_total: number; signoffs_done: number; ready: boolean; approved_at: string | null; approved_by: string | null;
+};
+export function foundationsChecklist(f: Foundations, minAvg = 85, minFinal = 85): string {
+  const item = (ok: boolean, text: string) => `<li class="${ok ? 'req-ok' : 'req-no'}">${ok ? '✓' : '○'} ${text}</li>`;
+  return `<ul class="reqs">${[
+    item(f.modules_total > 0 && f.modules_passed === f.modules_total, `Pass every module quiz (${f.modules_passed} of ${f.modules_total})`),
+    item((f.quiz_avg ?? 0) >= minAvg, `Module quiz average ${minAvg}% or higher (now ${f.quiz_avg ?? 0}%)`),
+    item((f.final_best ?? 0) >= minFinal, `Pass the final exam at ${minFinal}% or higher${f.final_best ? ` (best ${f.final_best}%)` : ''}`),
+    item(f.signoffs_done >= f.signoffs_total, `Practical sign-offs (${f.signoffs_done} of ${f.signoffs_total})`),
+    item(!!f.approved_at, f.approved_at ? `Supervisor approval (${new Date(f.approved_at).toLocaleDateString()}${f.approved_by ? ', ' + f.approved_by : ''})` : 'Supervisor approval'),
+  ].join('')}</ul>`;
+}
