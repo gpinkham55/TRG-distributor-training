@@ -1,0 +1,229 @@
+---
+import Base from '../layouts/Base.astro';
+import { SYLLABUS } from '../data/syllabus';
+import { u } from '../lib/url';
+---
+<Base title="Supervisor Dashboard" current="team">
+  <div class="prose wide">
+    <h1>Supervisor Dashboard</h1>
+    <p id="t-msg" class="msg" data-signin={u('signin')}>Loading…</p>
+    <div id="t-in" class="hidden">
+      <p>Supervisors see their assigned trainees. Training Administrators see every trainee. Group scores average the competencies a trainee has been tested on so far. A trainee is flagged <b>At risk</b> after <span id="t-days"></span> days with no activity, or after using every try on a quiz without passing. Select a trainee for competency detail, profile details, and sign-offs.</p>
+      <p id="t-counts"></p>
+      <div class="tw"><table id="t-sum">
+        <thead><tr id="t-head"></tr></thead>
+        <tbody></tbody>
+      </table></div>
+      <div id="t-detail" class="hidden">
+        <h2 id="d-name"></h2>
+        <p id="d-flags"></p>
+        <h3>Competencies</h3>
+        <div class="tw"><table>
+          <thead><tr><th>Group</th><th>Code</th><th>Competency</th><th>Score</th><th>Proficient standard</th></tr></thead>
+          <tbody id="d-comp"></tbody>
+        </table></div>
+        <h3>Practical sign-offs</h3>
+        <p>Watch the trainee do the task without help, against the standard in the module. Sign off only when the work is right.</p>
+        <div id="d-sign"></div>
+        <h3>Profile</h3>
+        <form id="d-prof" class="pf">
+          <label>Hire date <input type="date" name="hire_date" /></label>
+          <label>Department <input name="department" /></label>
+          <label>Position <input name="position" /></label>
+          <label>Branch <input name="branch" /></label>
+          <label id="d-sup-wrap" class="hidden">Supervisor <select name="supervisor"></select></label>
+          <button class="btn" type="submit">Save profile</button>
+          <span id="d-prof-msg" class="msg hidden" role="status"></span>
+        </form>
+      </div>
+    </div>
+  </div>
+  <script type="application/json" id="t-syl" set:html={JSON.stringify(SYLLABUS.map((m) => ({ n: m.n, title: m.title })))}></script>
+  <style is:global>
+    .wide{max-width:none}
+    #t-sum tbody tr{cursor:pointer}
+    #t-sum tbody tr:hover,#t-sum tbody tr.sel{background:var(--panel)}
+    .band.risk{background:var(--warn-bg);color:var(--warn)}
+    .pf{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;align-items:end;font-family:var(--sans)}
+    .pf label{display:flex;flex-direction:column;gap:4px;font-weight:600;font-size:.9rem}
+    .pf input,.pf select,.so textarea{font:inherit;padding:8px;border:1px solid var(--line);border-radius:5px;background:var(--bg);color:var(--ink)}
+    .so{border:1px solid var(--line);border-radius:8px;padding:.7rem .9rem;margin:.6rem 0;font-family:var(--sans)}
+    .so textarea{width:100%;min-height:3em;margin:.4rem 0}
+  </style>
+  <script>
+    import { supabase } from '../lib/supabase';
+    import { groupScores, badge, type Group } from '../lib/competency';
+    const IDLE_DAYS = 7;
+    const SYL: { n: number; title: string }[] = JSON.parse(document.getElementById('t-syl')!.textContent || '[]');
+    const msg = document.getElementById('t-msg')!;
+    const fail = (t: string) => { msg.textContent = t; msg.className = 'msg err'; };
+    const esc = (s: unknown) => String(s ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]!));
+    const day = (d?: string | null) => (d ? new Date(d).toLocaleDateString([], { dateStyle: 'medium' }) : '');
+    document.getElementById('t-days')!.textContent = String(IDLE_DAYS);
+
+    (async () => {
+      if (!supabase) return fail('The site is not connected to the database.');
+      const { data: s } = await supabase.auth.getSession();
+      if (!s.session) { msg.innerHTML = `Sign in as a supervisor to see this page. <a href="${msg.dataset.signin}">Sign in</a>`; return; }
+      const me = s.session.user.id;
+      const { data: members, error: me_err } = await supabase.rpc('team_members');
+      if (me_err) return fail(me_err.message.includes('Staff only') ? 'This page is for supervisors and Training Administrators.' : me_err.message);
+      const { data: isAdmin } = await supabase.rpc('is_admin');
+
+      const [scores, groups, comps, quizzes, attempts, progress, times, skills, signoffs, staff] = await Promise.all([
+        supabase.rpc('team_competency_scores'),
+        supabase.from('competency_groups').select('code, title, sort').order('sort'),
+        supabase.from('competencies').select('code, group_code, title, standard, sort').order('sort'),
+        supabase.from('quizzes').select('id, module_id, kind, max_attempts'),
+        supabase.from('quiz_attempts').select('user_id, quiz_id, score_pct, passed, created_at').not('submitted_at', 'is', null),
+        supabase.from('module_progress').select('user_id, module_id'),
+        supabase.from('module_time').select('user_id, last_seen'),
+        supabase.from('skills').select('id, module_id, title').order('module_id'),
+        supabase.from('skill_signoffs').select('user_id, skill_id, signed_by, signed_at, note'),
+        isAdmin ? supabase.rpc('staff_list') : Promise.resolve({ data: [], error: null }),
+      ]);
+      const err = [scores, groups, comps, quizzes, attempts, progress, times, skills, signoffs, staff].find((r) => r.error)?.error;
+      if (err) return fail(err.message);
+
+      const G = (groups.data || []) as Group[];
+      const qById = new Map((quizzes.data || []).map((q: any) => [q.id, q]));
+      const staffName = new Map((staff.data || []).map((p: any) => [p.id, p.name]));
+      type Row = { m: any; scores: any[]; done: number; last: string | null; att: Map<number, any[]>; final: any[]; signed: Map<number, any> };
+      const rows: Row[] = (members || []).map((m: any) => ({ m, scores: [], done: 0, last: m.last_sign_in_at, att: new Map(), final: [], signed: new Map() }));
+      const byId = new Map(rows.map((r) => [r.m.id, r]));
+      const bump = (r: Row, t: string) => { if (!r.last || t > r.last) r.last = t; };
+      for (const x of scores.data || []) byId.get(x.user_id)?.scores.push(x);
+      for (const p of progress.data || []) { const r = byId.get(p.user_id); if (r) r.done++; }
+      for (const t of times.data || []) { const r = byId.get(t.user_id); if (r) bump(r, t.last_seen); }
+      for (const so of signoffs.data || []) byId.get(so.user_id)?.signed.set(so.skill_id, so);
+      for (const a of attempts.data || []) {
+        const r = byId.get(a.user_id); const q: any = qById.get(a.quiz_id); if (!r || !q) continue;
+        bump(r, a.created_at);
+        if (q.kind === 'final') r.final.push(a);
+        else if (q.kind === 'module') { const l = r.att.get(q.module_id) || []; l.push(a); r.att.set(q.module_id, l); }
+      }
+
+      const flags = (r: Row): string[] => {
+        const out: string[] = [];
+        const finalPassed = r.final.some((a) => a.passed);
+        if (finalPassed) return out;
+        const idle = r.last ? (Date.now() - new Date(r.last).getTime()) / 86400000 : Infinity;
+        if (idle >= IDLE_DAYS) out.push(r.last ? `No activity in ${Math.floor(idle)} days` : 'Never signed in');
+        for (const [mod, list] of r.att) {
+          const q: any = [...qById.values()].find((x: any) => x.kind === 'module' && x.module_id === mod);
+          if (q && list.length >= q.max_attempts && !list.some((a) => a.passed)) out.push(`Out of tries on Module ${mod}`);
+        }
+        if (r.final.length) out.push(`Failed final exam try ${r.final.length}`);
+        return out;
+      };
+
+      document.getElementById('t-head')!.innerHTML =
+        ['Trainee', 'Branch', 'Supervisor', 'Modules', 'Final', ...G.map((g) => g.title), 'Last active', 'Status'].map((h) => `<th>${esc(h)}</th>`).join('');
+      const body = document.querySelector('#t-sum tbody')!;
+      const render = () => {
+        let risk = 0;
+        body.innerHTML = rows.map((r, i) => {
+          const f = flags(r); if (f.length) risk++;
+          const gs = groupScores(r.scores, G);
+          const fb = r.final.length ? Math.max(...r.final.map((a) => a.score_pct)) : null;
+          const status = r.final.some((a) => a.passed) ? '<span class="badge done">Final passed</span>'
+            : f.length ? `<span class="band risk" title="${esc(f.join('; '))}">At risk</span>` : 'On track';
+          return `<tr data-i="${i}"><td>${esc(r.m.full_name || r.m.email)}<br><small>${esc(r.m.email)}</small></td>
+            <td>${esc(r.m.branch)}</td><td>${esc(r.m.supervisor || '')}</td><td>${r.done} of ${SYL.length}</td>
+            <td>${fb === null ? 'Not taken' : fb + '%'}</td>${G.map((g) => `<td>${badge(gs.get(g.code))}</td>`).join('')}
+            <td>${esc(day(r.last))}</td><td>${status}</td></tr>`;
+        }).join('') || `<tr><td colspan="${7 + G.length}">No trainees yet.${isAdmin ? '' : ' Ask a Training Administrator to assign trainees to you.'}</td></tr>`;
+        document.getElementById('t-counts')!.textContent = `${rows.length} trainee${rows.length === 1 ? '' : 's'}, ${risk} at risk.`;
+      };
+      render();
+
+      let cur: Row | null = null;
+      const showSign = () => {
+        const r = cur!;
+        const list = skills.data || [];
+        document.getElementById('d-sign')!.innerHTML = list.map((sk: any) => {
+          const so = r.signed.get(sk.id);
+          const mod = SYL.find((m) => m.n === sk.module_id);
+          return `<div class="so"><b>Module ${sk.module_id}${mod ? ': ' + esc(mod.title) : ''}</b><br>${esc(sk.title)}<br>` +
+            (so ? `<span class="badge done">Signed off</span> <small>${esc(day(so.signed_at))}${staffName.get(so.signed_by) ? ' by ' + esc(staffName.get(so.signed_by)) : ''}${so.note ? ': ' + esc(so.note) : ''}</small>`
+                : `<textarea data-note="${sk.id}" placeholder="Note (optional): what the trainee did"></textarea><button class="btn" type="button" data-sign="${sk.id}">Sign off</button>`) + '</div>';
+        }).join('') || '<p>No sign-off skills are set up.</p>';
+      };
+      document.getElementById('d-sign')!.addEventListener('click', async (e) => {
+        const b = (e.target as HTMLElement).closest('button[data-sign]') as HTMLButtonElement | null;
+        if (!b || !cur) return;
+        const id = Number(b.dataset.sign);
+        const note = (document.querySelector(`textarea[data-note="${id}"]`) as HTMLTextAreaElement | null)?.value.trim() || '';
+        b.disabled = true;
+        const row = { user_id: cur.m.id, skill_id: id, signed_by: me, note };
+        const { error } = await supabase!.from('skill_signoffs').insert(row);
+        if (error) { b.disabled = false; alertBox(error.message); return; }
+        cur.signed.set(id, { ...row, signed_at: new Date().toISOString() });
+        showSign();
+      });
+      const alertBox = (t: string) => {
+        const box = document.getElementById('d-sign')!;
+        box.insertAdjacentHTML('afterbegin', `<p class="msg err">${esc(t)}</p>`);
+      };
+
+      const form = document.getElementById('d-prof') as HTMLFormElement;
+      const pmsg = document.getElementById('d-prof-msg')!;
+      if (isAdmin) {
+        document.getElementById('d-sup-wrap')!.classList.remove('hidden');
+        (form.elements.namedItem('supervisor') as HTMLSelectElement).innerHTML =
+          '<option value="">None</option>' + (staff.data || []).map((p: any) => `<option value="${esc(p.id)}">${esc(p.name)}</option>`).join('');
+      }
+      form.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        if (!cur) return;
+        const v = (n: string) => (form.elements.namedItem(n) as HTMLInputElement).value.trim();
+        const { error } = await supabase!.rpc('set_profile_details', {
+          p_user: cur.m.id, p_hire_date: v('hire_date') || null, p_department: v('department'), p_position: v('position'), p_branch: v('branch'),
+        });
+        let error2 = null;
+        if (!error && isAdmin) {
+          const sup = v('supervisor') || null;
+          if (sup !== (cur.m.supervisor_id || null)) {
+            ({ error: error2 } = await supabase!.rpc('assign_supervisor', { p_trainee: cur.m.id, p_supervisor: sup }));
+            if (!error2) { cur.m.supervisor_id = sup; cur.m.supervisor = sup ? staffName.get(sup) : null; }
+          }
+        }
+        const bad = error || error2;
+        pmsg.textContent = bad ? bad.message : 'Saved.';
+        pmsg.className = `msg ${bad ? 'err' : 'ok'}`;
+        if (!error) Object.assign(cur.m, { hire_date: v('hire_date') || null, department: v('department'), position: v('position'), branch: v('branch') });
+        render();
+      });
+
+      const show = (i: number) => {
+        const r = rows[i]; cur = r;
+        body.querySelectorAll('tr').forEach((tr) => tr.classList.toggle('sel', tr.getAttribute('data-i') === String(i)));
+        document.getElementById('d-name')!.textContent = r.m.full_name || r.m.email;
+        const f = flags(r);
+        document.getElementById('d-flags')!.innerHTML = [
+          r.m.position && esc(r.m.position), r.m.department && esc(r.m.department), r.m.hire_date && `Hired ${esc(day(r.m.hire_date + 'T12:00:00'))}`,
+          ...f.map((x) => `<span class="band risk">${esc(x)}</span>`),
+        ].filter(Boolean).join(' · ');
+        const score = new Map(r.scores.map((x) => [x.code, x.score === null ? null : Number(x.score)]));
+        const gt = new Map(G.map((g) => [g.code, g.title]));
+        document.getElementById('d-comp')!.innerHTML = (comps.data || []).map((c: any) =>
+          `<tr><td>${esc(gt.get(c.group_code))}</td><td>${esc(c.code)}</td><td>${esc(c.title)}</td><td>${badge(score.get(c.code))}</td><td><small>${esc(c.standard)}</small></td></tr>`).join('');
+        showSign();
+        const set = (n: string, val: string) => { (form.elements.namedItem(n) as HTMLInputElement).value = val || ''; };
+        set('hire_date', r.m.hire_date); set('department', r.m.department); set('position', r.m.position); set('branch', r.m.branch);
+        if (isAdmin) set('supervisor', r.m.supervisor_id);
+        pmsg.className = 'msg hidden';
+        const d = document.getElementById('t-detail')!;
+        d.classList.remove('hidden');
+        d.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      };
+      body.addEventListener('click', (e) => {
+        const tr = (e.target as HTMLElement).closest('tr[data-i]');
+        if (tr) show(Number(tr.getAttribute('data-i')));
+      });
+
+      msg.classList.add('hidden');
+      document.getElementById('t-in')!.classList.remove('hidden');
+    })();
+  </script>
+</Base>

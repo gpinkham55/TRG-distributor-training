@@ -112,3 +112,8 @@ img,svg,video,iframe{max-width:100%;height:auto}
 @media (max-width:600px){table{font-size:.8rem}th,td{padding:4px 5px}.wrap{padding-left:12px;padding-right:12px}.top-in{gap:6px 10px}.nav a{padding:5px 8px}}
 @media (max-width:380px){td,th{overflow-wrap:anywhere}table{font-size:.76rem}}
 .governance{font:500 .85rem var(--sans);color:var(--muted);margin-top:24px}
+.band{display:inline-block;font:600 .78rem var(--sans);padding:2px 8px;border-radius:3px;white-space:nowrap}
+.band-ok{background:var(--tip-bg);color:var(--tip)}
+.band-mid{background:var(--panel);color:var(--ink);border:1px solid var(--line)}
+.band-low{background:var(--warn-bg);color:var(--warn)}
+.band-none{color:var(--muted)}

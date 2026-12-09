@@ -494,9 +494,37 @@ insert into module_competencies (module_id, competency_code, weight) values
 -- module's competencies.
 alter table questions add column if not exists competency_code text references competencies;
 
--- Competency scores for one user. Phase 1: the best graded score on each module
--- quiz, weighted by module_competencies. Simulations and retention reviews join
--- the score in Phase 2. A competency with no graded quiz returns a null score.
+-- Competency scores for a set of users. Phase 1: the best graded score on each
+-- module quiz, weighted by module_competencies. Simulations and retention reviews
+-- join the score in Phase 2. A competency with no graded quiz has a null score.
+-- Internal: called only by competency_scores() and team_competency_scores().
+create or replace function competency_scores_for(p_users uuid[])
+returns table (user_id uuid, code text, group_code text, title text, score numeric, rating text)
+language sql stable security definer set search_path = public as $$
+  with best as (
+    select a.user_id, q.module_id, max(a.score_pct) as pct
+    from quiz_attempts a join quizzes q on q.id = a.quiz_id
+    where a.user_id = any(p_users) and q.kind = 'module' and a.submitted_at is not null
+    group by a.user_id, q.module_id
+  ), s as (
+    select b.user_id, mc.competency_code,
+           round(sum(b.pct * mc.weight) / nullif(sum(mc.weight), 0), 1) as sc
+    from module_competencies mc join best b on b.module_id = mc.module_id
+    group by b.user_id, mc.competency_code
+  )
+  select u.id, c.code, c.group_code, c.title, s.sc,
+         case when s.sc is null then 'Not yet trained'
+              when s.sc >= 90 then 'Expert'
+              when s.sc >= 80 then 'Proficient'
+              when s.sc >= 70 then 'Developing'
+              else 'Needs Improvement' end
+  from unnest(p_users) as u(id)
+  cross join competencies c
+  left join s on s.user_id = u.id and s.competency_code = c.code
+  order by u.id, c.sort;
+$$;
+
+-- Scores for one user: the user, or staff.
 create or replace function competency_scores(p_user uuid)
 returns table (code text, group_code text, title text, score numeric, rating text)
 language plpgsql stable security definer set search_path = public as $$
@@ -504,26 +532,76 @@ begin
   if p_user is distinct from auth.uid() and not is_staff() then
     raise exception 'Not allowed';
   end if;
+  return query select f.code, f.group_code, f.title, f.score, f.rating
+               from competency_scores_for(array[p_user]) f;
+end $$;
+
+-- ---------- Supervisor dashboard ----------
+-- The trainees a staff member sees: every trainee for an admin, the assigned
+-- trainees for an instructor (shown on the site as Supervisor).
+create or replace function team_ids() returns setof uuid
+language sql stable security definer set search_path = public as $$
+  select p.id from profiles p where is_admin() and p.role = 'trainee'
+  union
+  select a.trainee_id from assignments a where a.instructor_id = auth.uid() and is_staff();
+$$;
+
+create or replace function team_members()
+returns table (id uuid, email text, full_name text, branch text, department text,
+               "position" text, hire_date date, supervisor_id uuid, supervisor text,
+               last_sign_in_at timestamptz)
+language plpgsql stable security definer set search_path = public as $$
+begin
+  if not is_staff() then raise exception 'Staff only'; end if;
   return query
-    with best as (
-      select q.module_id, max(a.score_pct) as pct
-      from quiz_attempts a join quizzes q on q.id = a.quiz_id
-      where a.user_id = p_user and q.kind = 'module' and a.submitted_at is not null
-      group by q.module_id
-    ), s as (
-      select mc.competency_code,
-             round(sum(b.pct * mc.weight) / nullif(sum(mc.weight), 0), 1) as sc
-      from module_competencies mc join best b on b.module_id = mc.module_id
-      group by mc.competency_code
-    )
-    select c.code, c.group_code, c.title, s.sc,
-           case when s.sc is null then 'Not yet trained'
-                when s.sc >= 90 then 'Expert'
-                when s.sc >= 80 then 'Proficient'
-                when s.sc >= 70 then 'Developing'
-                else 'Needs Improvement' end
-    from competencies c left join s on s.competency_code = c.code
-    order by c.sort;
+    select p.id, u.email::text, p.full_name, p.branch, p.department, p.position, p.hire_date,
+           sv.id, coalesce(nullif(sv.full_name, ''), su.email::text),
+           u.last_sign_in_at
+    from profiles p
+    join auth.users u on u.id = p.id
+    left join lateral (select a.instructor_id from assignments a where a.trainee_id = p.id
+                       order by a.start_date desc nulls last limit 1) asg on true
+    left join profiles sv on sv.id = asg.instructor_id
+    left join auth.users su on su.id = sv.id
+    where p.id in (select team_ids())
+    order by p.full_name, u.email;
+end $$;
+
+create or replace function team_competency_scores()
+returns table (user_id uuid, code text, group_code text, score numeric)
+language plpgsql stable security definer set search_path = public as $$
+begin
+  if not is_staff() then raise exception 'Staff only'; end if;
+  return query select f.user_id, f.code, f.group_code, f.score
+               from competency_scores_for(array(select team_ids())) f;
+end $$;
+
+-- Supervisors and admins, for the assignment list. Admins only.
+create or replace function staff_list()
+returns table (id uuid, name text)
+language plpgsql stable security definer set search_path = public as $$
+begin
+  if not is_admin() then raise exception 'Admins only'; end if;
+  return query
+    select p.id, coalesce(nullif(p.full_name, ''), u.email::text)
+    from profiles p join auth.users u on u.id = p.id
+    where p.role in ('instructor', 'admin')
+    order by 2;
+end $$;
+
+-- Give a trainee one supervisor. Admins only. A null supervisor clears it.
+create or replace function assign_supervisor(p_trainee uuid, p_supervisor uuid) returns void
+language plpgsql security definer set search_path = public as $$
+begin
+  if not is_admin() then raise exception 'Admins only'; end if;
+  if p_supervisor is not null and not exists
+     (select 1 from profiles where id = p_supervisor and role in ('instructor', 'admin')) then
+    raise exception 'That person is not a supervisor';
+  end if;
+  delete from assignments where trainee_id = p_trainee;
+  if p_supervisor is not null then
+    insert into assignments (trainee_id, instructor_id, start_date) values (p_trainee, p_supervisor, current_date);
+  end if;
 end $$;
 
 -- ---------- Practical sign-offs (Phase 1) ----------
@@ -639,6 +717,16 @@ revoke execute on function set_profile_details(uuid, date, text, text, text) fro
 grant execute on function set_profile_details(uuid, date, text, text, text) to authenticated;
 revoke execute on function competency_scores(uuid) from public, anon;
 grant execute on function competency_scores(uuid) to authenticated;
+revoke execute on function competency_scores_for(uuid[]) from public, anon, authenticated;
+revoke execute on function team_ids() from public, anon, authenticated;
+revoke execute on function team_members() from public, anon;
+grant execute on function team_members() to authenticated;
+revoke execute on function team_competency_scores() from public, anon;
+grant execute on function team_competency_scores() to authenticated;
+revoke execute on function staff_list() from public, anon;
+grant execute on function staff_list() to authenticated;
+revoke execute on function assign_supervisor(uuid, uuid) from public, anon;
+grant execute on function assign_supervisor(uuid, uuid) to authenticated;
 -- The sign-up trigger is never called through the API; role checks are for signed-in users.
 revoke execute on function handle_new_user() from public, anon, authenticated;
 revoke execute on function is_admin() from public, anon;
