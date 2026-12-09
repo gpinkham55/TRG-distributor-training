@@ -117,3 +117,7 @@ img,svg,video,iframe{max-width:100%;height:auto}
 .band-mid{background:var(--panel);color:var(--ink);border:1px solid var(--line)}
 .band-low{background:var(--warn-bg);color:var(--warn)}
 .band-none{color:var(--muted)}
+.reqs{list-style:none;padding:0;font-family:var(--sans)}
+.reqs li{margin:.3rem 0}
+.req-ok{color:var(--tip);font-weight:600}
+.req-no{color:var(--muted)}
